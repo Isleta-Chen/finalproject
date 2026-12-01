@@ -73,6 +73,7 @@
 <section class="section level2"><h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
 <p>For my final project, I would like to explore the relationship between sleep and mental health. I am interested in this topic because sleep is something that affects our daily lives, and I want to better understand whether people who get less sleep also tend to have worse mental health.</p>
+<p>Previous research has found a relationship between sleep duration and depression among adults. A meta-analysis by Zhai et al. <span class="citation" data-cites="Zhai2015">(<a href="#ref-Zhai2015" role="doc-biblioref">Zhai, Zhang, and Zhang 2015</a>)</span> found that both short and long sleep duration were associated with a higher risk of depression. Research has also looked at this relationship among adolescents. Short et al. <span class="citation" data-cites="Short2020">(<a href="#ref-Short2020" role="doc-biblioref">Short et al. 2020</a>)</span> reviewed studies on sleep duration and mood in adolescents and found that the relationship can vary depending on how sleep and mood are measured.</p>
 <p>I plan to look at this relationship in two different populations: adults and high school students. I think it would be interesting to see whether similar patterns appear in both groups, even though they are at different stages of life.</p>
 </section><section class="section level2"><h2 id="research-questions">Research Questions<a class="anchor" aria-label="anchor" href="#research-questions"></a>
 </h2>
@@ -82,22 +83,38 @@
 <li><p>Do these associations differ across demographic groups, including sex and age or grade level?</p></li>
 </ol></section><section class="section level2"><h2 id="datasets">Datasets<a class="anchor" aria-label="anchor" href="#datasets"></a>
 </h2>
-<section class="level2"><h3 id="datasets-1nhanes-20172018">Datasets 1:NHANES 2017–2018<a class="anchor" aria-label="anchor" href="#datasets-1nhanes-20172018"></a>
+<section class="level2"><h3 id="dataset-1nhanes-20172018">Dataset 1:NHANES 2017–2018<a class="anchor" aria-label="anchor" href="#dataset-1nhanes-20172018"></a>
 </h3>
-<p>For my first analysis, I plan to use the 2017–2018 National Health and Nutrition Examination Survey (NHANES), conducted by the CDC. I chose this dataset because it includes information about sleep duration and depressive symptoms. I plan to focus on adults aged 18 and older and explore variables such as sleep duration, PHQ-9 depression scores, age, and sex.</p>
+<p>For my first analysis, I plan to use the 2017–2018 National Health and Nutrition Examination Survey (NHANES), conducted by the CDC. The data are publicly available on the CDC website, where I can download the individual datasets and their documentation. I plan to use the Sleep Disorders (SLQ_J), Depression Screener (DPQ_J), and Demographics (DEMO_J) files. These files can be linked using the participant ID (SEQN).</p>
+<p>NHANES uses a cross-sectional study design and a multistage probability sample to represent the U.S. civilian, non-institutionalized population. This makes it useful for studying the relationship between sleep duration and depressive symptoms among adults. The survey includes questions about usual sleep duration and depressive symptoms, along with demographic information such as age and sex.</p>
+<p>I plan to focus on adults aged 18 and older and compare depressive symptoms across different sleep duration groups. Since NHANES uses a complex sampling design, I will need to account for survey weights, clustering, and stratification in my analysis.</p>
+<p>Data source: https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017</p>
 </section><section class="level2"><h3 id="dataset-2-youth-risk-behavior-survey-yrbs-2023">Dataset 2: Youth Risk Behavior Survey (YRBS) 2023<a class="anchor" aria-label="anchor" href="#dataset-2-youth-risk-behavior-survey-yrbs-2023"></a>
 </h3>
-<p>For my second analysis, I would like to use the 2023 Youth Risk Behavior Survey (YRBS), which collects information about health behaviors and experiences among U.S. high school students. I want to use this dataset to look at the relationship between sleep duration and self-reported mental health. I am also interested in whether the patterns differ by sex or grade level.</p>
+<p>For my second analysis, I plan to use the 2023 National Youth Risk Behavior Survey (YRBS), which is also conducted by the CDC. The data are publicly available through the CDC YRBS website, along with a user guide and documentation. I plan to download the national dataset and use R to explore the variables related to sleep duration, mental health, sex, and grade level.</p>
+<p>YRBS is a cross-sectional, school-based survey of students in grades 9–12. It uses a three-stage cluster sampling design to obtain a nationally representative sample of high school students attending public and private schools.</p>
+<p>I think this dataset is a good fit for my second research question because it asks students about their usual sleep duration on school nights and their recent mental health. I plan to compare mental health outcomes among students with different sleep durations and look at whether the patterns differ by sex or grade.</p>
+<p>I will also consider the survey weights and sampling design when analyzing the data. Since the survey only includes students attending school, the results may not apply to all adolescents in the United States.</p>
+<p>Data source: https://www.cdc.gov/yrbs/data/</p>
 </section></section><section class="section level2"><h2 id="proposed-analysis">Proposed Analysis<a class="anchor" aria-label="anchor" href="#proposed-analysis"></a>
 </h2>
 <p>I plan to use R for data cleaning, descriptive statistics, visualization, and exploratory statistical analysis.</p>
 <p>First, I will summarize the distributions of sleep duration and mental health indicators in each dataset. Then, I will compare mental health outcomes across sleep-duration categories using tables and graphical displays.</p>
-<p>Also, I will use regression models to examine associations between sleep duration and mental health outcomes while considering demographic factors. I will account for relevant survey design features when estimating population-level associations.</p>
+<p>I also plan to use regression models to examine the relationship between sleep duration and mental health outcomes while considering demographic factors such as age and sex.</p>
+<p>Since both datasets use complex sampling designs, I will account for survey weights, clustering, and stratification where appropriate. This will help make the results more representative of the populations covered by each survey. I will analyze the two datasets separately because they cover different age groups and measure mental health in different ways.</p>
 </section><section class="section level2"><h2 id="expected-outcomes-and-limitations">Expected Outcomes and Limitations<a class="anchor" aria-label="anchor" href="#expected-outcomes-and-limitations"></a>
 </h2>
 <p>I expect to identify patterns in the relationship between sleep duration and mental health and to explore whether these patterns differ across population groups.</p>
 <p>Because both datasets are observational and cross-sectional, this study will not establish causal relationships. Self-reported measures, missing data, differences in mental health measurement, and potential confounding may also affect interpretation.</p>
 <p>The final project will present two separate analysis vignettes and document the data sources, methods, findings, uncertainties, and limitations.</p>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-Short2020" class="csl-entry" role="listitem">
+Short, Michelle A., Stephen A. Booth, Omar Omar, Linda Ostlundh, and Teresa Arora. 2020. <span>“The Relationship Between Sleep Duration and Mood in Adolescents: A Systematic Review and Meta-Analysis.”</span> <em>Sleep Medicine Reviews</em> 52: 101311. <a href="https://doi.org/10.1016/j.smrv.2020.101311" class="external-link">https://doi.org/10.1016/j.smrv.2020.101311</a>.
+</div>
+<div id="ref-Zhai2015" class="csl-entry" role="listitem">
+Zhai, Long, Hui Zhang, and Dongfeng Zhang. 2015. <span>“Sleep Duration and Depression Among Adults: A Meta-Analysis of Prospective Studies.”</span> <em>Depression and Anxiety</em>. <a href="https://doi.org/10.1002/da.22386" class="external-link">https://doi.org/10.1002/da.22386</a>.
+</div>
+</div>
 </section><script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {

@@ -2,12 +2,15 @@
 title: "Sleep and Mental Health"
 format: html
 editor: visual
+bibliography: refs.bib
 ---
 
 **To: BST260 Teaching Team, Fall 2026**
 
 # Introduction
 For my final project, I would like to explore the relationship between sleep and mental health. I am interested in this topic because sleep is something that affects our daily lives, and I want to better understand whether people who get less sleep also tend to have worse mental health.
+
+Previous research has found a relationship between sleep duration and depression among adults. A meta-analysis by Zhai et al. [@Zhai2015] found that both short and long sleep duration were associated with a higher risk of depression. Research has also looked at this relationship among adolescents. Short et al. [@Short2020] reviewed studies on sleep duration and mood in adolescents and found that the relationship can vary depending on how sleep and mood are measured.
 
 I plan to look at this relationship in two different populations: adults and high school students. I think it would be interesting to see whether similar patterns appear in both groups, even though they are at different stages of life.
 
