@@ -88,6 +88,19 @@ States.
 
 Data source: https://www.cdc.gov/yrbs/data/
 
+### Use of AI
+
+I used ChatGPT-6 to help me understand the data sources and study
+designs of NHANES and YRBS, especially how their sampling methods relate
+to my proposed analyses.
+
+Prompt: What are the sampling designs of NHANES and YRBS? How do they
+affect the analysis of sleep duration and mental health?
+
+ChatGPT helped explain concepts such as multistage sampling, survey
+weights, clustering, and stratification. I used these explanations to
+better understand the datasets and organize the study design.
+
 ## Proposed Analysis
 
 I plan to use R for data cleaning, descriptive statistics,
@@ -123,6 +136,8 @@ confounding may also affect interpretation.
 The final project will present two separate analysis vignettes and
 document the data sources, methods, findings, uncertainties, and
 limitations.
+
+## References
 
 Short, Michelle A., Stephen A. Booth, Omar Omar, Linda Ostlundh, and
 Teresa Arora. 2020. “The Relationship Between Sleep Duration and Mood in

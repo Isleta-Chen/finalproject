@@ -64,3 +64,8 @@ I expect to identify patterns in the relationship between sleep duration and men
 Because both datasets are observational and cross-sectional, this study will not establish causal relationships. Self-reported measures, missing data, differences in mental health measurement, and potential confounding may also affect interpretation.
 
 The final project will present two separate analysis vignettes and document the data sources, methods, findings, uncertainties, and limitations.
+
+
+# References
+::: {#refs}
+:::
