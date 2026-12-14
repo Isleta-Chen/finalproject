@@ -3,341 +3,227 @@ title: "Sleep Duration and Depressive Symptoms Among U.S. Adults"
 author: "Isleta Chen"
 format: html
 editor: visual
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
 
 # Introduction
 
-This analysis explores the relationship between sleep duration and depressive symptoms among U.S. adults using NHANES 2017–2018 data.
+How does the amount of sleep people get relate to their mental health? For this part of my project, I looked at sleep duration and depressive symptoms among adults in the United States. I was especially interested in people who sleep fewer than seven hours, but I also wanted to see what the data showed for people who sleep longer than nine hours.
 
-# Data Sources
+Previous studies have reported associations between sleep duration and depression in adults ([Zhai et al., 2015](https://doi.org/10.1002/da.22386)). My question here is more specific: 
 
-The data come from the CDC's National Health and Nutrition Examination Survey (NHANES), 2017–2018.
+**Do adults in different sleep-duration groups report different levels of depressive symptoms, and do those differences remain after accounting for age and sex?**
 
-# Data Preparation
+# Data and Methods
+
+## Data source and study sample
+
+I used publicly available data from the [2017–2018 National Health and Nutrition Examination Survey (NHANES)](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017), conducted by the CDC's National Center for Health Statistics. NHANES uses a complex, multistage probability sample of the U.S. civilian, noninstitutionalized population. The analysis uses the Demographics (`DEMO_J`), Sleep Disorders (`SLQ_J`), and Depression Screener (`DPQ_J`) files, which can be joined using each participant's `SEQN` identifier.
+
+I focused on adults aged 18 and older. There were **5856 adults** in the merged data. Of these, **5032** had the information needed for my analysis, including sleep duration, a complete PHQ-9 score, age, sex, and the survey-design variables.
+
+## Measures and analysis plan
+
+- **Sleep duration:** I used the reported usual amount of sleep on weekdays or workdays (`SLD012`). I grouped respondents into fewer than 7 hours, 7–9 hours, and more than 9 hours.
+- **Depressive symptoms:** I calculated a PHQ-9 score from nine questionnaire items (`DPQ010`–`DPQ090`). Scores range from 0 to 27. A higher score indicates more reported depressive symptoms. Responses coded as refusal or “don't know” were treated as missing, and I calculated the score only when all nine items had valid responses.
+- **Other variables:** I considered age and sex in the regression analysis.
+
+I first summarized the sample and compared average PHQ-9 scores across sleep groups. I then ran two survey-weighted linear regressions: one with sleep group alone and another adjusting for age and sex. The 7–9-hour group is the reference category in both models.
 
 ```{r}
+#| include: false
 library(tidyverse)
 library(haven)
-library(survey)
 library(here)
+library(survey)
 
-demo <- read_xpt(
-  here("data-raw", "nhanes", "DEMO_J.xpt")
-)
+demo <- read_xpt(here("data-raw/nhanes/DEMO_J.xpt"))
+sleep <- read_xpt(here("data-raw/nhanes/SLQ_J.xpt"))
+depression <- read_xpt(here("data-raw/nhanes/DPQ_J.xpt"))
 
-sleep <- read_xpt(
-  here("data-raw", "nhanes", "SLQ_J.xpt")
-)
-
-depression <- read_xpt(
-  here("data-raw", "nhanes", "DPQ_J.xpt")
-)
-
-dim(demo)
-dim(sleep)
-dim(depression)
-```
-
-```{r}
-demo |>
-  select(SEQN, RIDAGEYR, RIAGENDR,
-         WTMEC2YR, SDMVPSU, SDMVSTRA) |>
-  head()
-
-sleep |>
-  select(SEQN, SLD012) |>
-  head()
-
-depression |>
-  select(SEQN, DPQ010:DPQ090) |>
-  head()
-```
-
-```{r}
 nhanes <- demo |>
   left_join(sleep, by = "SEQN") |>
-  left_join(depression, by = "SEQN")
-
-nhanes_adults <- nhanes |>
+  left_join(depression, by = "SEQN") |>
   filter(RIDAGEYR >= 18)
 
-nrow(nhanes_adults)
+phq_vars <- paste0("DPQ0", seq(10, 90, 10))
 
-nhanes_adults |>
-  summarise(
-    n_total = n(),
-    missing_sleep = sum(is.na(SLD012)),
-    missing_depression = sum(is.na(DPQ010))
-  )
-```
-
-```{r}
-phq_vars <- sprintf("DPQ%03d", seq(10, 90, 10))
-
-nhanes_clean <- nhanes_adults |>
+nhanes <- nhanes |>
   mutate(
-    across(
-      all_of(phq_vars),
-      ~ if_else(.x %in% 0:3, as.numeric(.x), NA_real_)
-    )
-  ) |>
-  mutate(
-    phq9_score = rowSums(
-      pick(all_of(phq_vars)),
-      na.rm = FALSE
-    ),
-    sleep_hours = as.numeric(SLD012),
+    across(all_of(phq_vars), ~ replace(.x, !.x %in% 0:3, NA)),
+    phq9_score = rowSums(pick(all_of(phq_vars))),
     age = RIDAGEYR,
     sex = factor(
       RIAGENDR,
       levels = c(1, 2),
       labels = c("Male", "Female")
-    )
-  )
-
-summary(nhanes_clean$phq9_score)
-```
-
-```{r}
-summary(nhanes_clean$sleep_hours)
-
-nhanes_clean <- nhanes_clean |>
-  mutate(
+    ),
     sleep_group = case_when(
-      sleep_hours < 7 ~ "Short (<7 hours)",
-      sleep_hours >= 7 & sleep_hours <= 9 ~ "7-9 hours",
-      sleep_hours > 9 ~ "Long (>9 hours)",
-      TRUE ~ NA_character_
+      SLD012 < 7 ~ "Short (<7 hours)",
+      SLD012 <= 9 ~ "7-9 hours",
+      SLD012 > 9 ~ "Long (>9 hours)"
     ),
     sleep_group = factor(
       sleep_group,
-      levels = c(
-        "Short (<7 hours)",
-        "7-9 hours",
-        "Long (>9 hours)"
-      )
+      levels = c("7-9 hours", "Short (<7 hours)", "Long (>9 hours)")
     )
-  )
-
-table(nhanes_clean$sleep_group, useNA = "ifany")
-```
-
-```{r}
-nhanes_clean |>
-  summarise(
-    total_adults = n(),
-    missing_sleep = sum(is.na(sleep_hours)),
-    missing_phq9 = sum(is.na(phq9_score)),
-    complete_cases = sum(
-      !is.na(sleep_group) &
-      !is.na(phq9_score) &
-      !is.na(age) &
-      !is.na(sex) &
-      !is.na(WTMEC2YR) &
-      !is.na(SDMVPSU) &
-      !is.na(SDMVSTRA)
-    )
-  )
-
-nhanes_analysis <- nhanes_clean |>
+  ) |>
   filter(
-    !is.na(sleep_group),
     !is.na(phq9_score),
+    !is.na(sleep_group),
     !is.na(age),
     !is.na(sex),
     !is.na(WTMEC2YR),
-    WTMEC2YR > 0,
-    !is.na(SDMVPSU),
-    !is.na(SDMVSTRA)
+    WTMEC2YR > 0
   )
 
-nrow(nhanes_analysis)
-```
 
-# Descriptive Statistics
+nhanes_design <- svydesign(
+  ids = ~SDMVPSU,
+  strata = ~SDMVSTRA,
+  weights = ~WTMEC2YR,
+  nest = TRUE,
+  data = nhanes
+)
 
-```{r}
-descriptive_table <- nhanes_analysis |>
+
+descriptive_table <- nhanes |>
   group_by(sleep_group) |>
   summarise(
     n = n(),
     mean_age = mean(age),
     mean_phq9 = mean(phq9_score),
-    sd_phq9 = sd(phq9_score),
-    median_phq9 = median(phq9_score),
     female_percent = mean(sex == "Female") * 100,
     .groups = "drop"
   )
 
-knitr::kable(
-  descriptive_table,
-  digits = 2,
-  caption = "Unweighted descriptive statistics by sleep duration"
-)
-```
-
-```{r}
-nhanes_design <- survey::svydesign(
-  ids = ~SDMVPSU,
-  strata = ~SDMVSTRA,
-  weights = ~WTMEC2YR,
-  nest = TRUE,
-  data = nhanes_analysis
+weighted_phq9 <- svyby(
+  ~phq9_score, ~sleep_group,
+  nhanes_design, svymean, vartype = "se"
 )
 
-weighted_phq9 <- survey::svyby(
-  ~phq9_score,
-  ~sleep_group,
-  design = nhanes_design,
-  FUN = survey::svymean,
-  na.rm = TRUE,
-  vartype = "se"
+weighted_sleep <- svymean(
+  ~sleep_group, nhanes_design
 )
 
-weighted_phq9
-```
 
-```{r}
-weighted_sleep <- survey::svymean(
-  ~sleep_group,
-  design = nhanes_design,
-  na.rm = TRUE
-)
-
-weighted_sleep
-
-round(100 * coef(weighted_sleep), 1)
-```
-
-# Data Visualization
-
-```{r}
-# Figure 1: Weighted mean PHQ-9 by sleep duration
-library(ggplot2)
-
-plot_data <- as.data.frame(weighted_phq9) |>
-  dplyr::mutate(
-    ci_lower = phq9_score - 1.96 * se,
-    ci_upper = phq9_score + 1.96 * se
-  )
-
-ggplot(
-  plot_data,
-  aes(x = sleep_group, y = phq9_score)
-) +
-  geom_col(
-    width = 0.6
-  ) +
-  labs(
-    title = "Depressive Symptoms by Sleep Duration",
-    subtitle = "NHANES 2017-2018, U.S. adults",
-    x = "Sleep duration",
-    y = "Survey-weighted mean PHQ-9 score"
-  ) +
-  theme_minimal(base_size = 12)
-```
-
-# Statistical Analysis
-
-```{r}
-nhanes_analysis <- nhanes_analysis |>
-  mutate(
-    sleep_group = relevel(
-      sleep_group,
-      ref = "7-9 hours"
-    )
-  )
-
-nhanes_design <- survey::svydesign(
-  ids = ~SDMVPSU,
-  strata = ~SDMVSTRA,
-  weights = ~WTMEC2YR,
-  nest = TRUE,
-  data = nhanes_analysis
-)
-```
-
-```{r}
-# Model 1: Unadjusted association
-model1 <- survey::svyglm(
+model1 <- svyglm(
   phq9_score ~ sleep_group,
   design = nhanes_design
 )
 
-# Model 2: Adjusted for age and sex
-model2 <- survey::svyglm(
+model2 <- svyglm(
   phq9_score ~ sleep_group + age + sex,
   design = nhanes_design
 )
-
-summary(model1)
-summary(model2)
 ```
 
+# Results
+
+## Who was included in the analysis?
+
+The final sample included 5032 adults. Most reported sleeping between 7 and 9 hours on weekdays or workdays. Table 1 shows how the three sleep groups compared before survey weighting. The means and percentages in this table describe the people in the analytic sample; they are not population-weighted estimates.
+
 ```{r}
-results1 <- broom::tidy(
-  model1,
-  conf.int = TRUE
-) |>
-  mutate(model = "Unadjusted")
-
-results2 <- broom::tidy(
-  model2,
-  conf.int = TRUE
-) |>
-  mutate(model = "Adjusted for age and sex")
-
-regression_table <- dplyr::bind_rows(
-  results1,
-  results2
-) |>
-  select(
-    model,
-    term,
-    estimate,
-    std.error,
-    conf.low,
-    conf.high,
-    p.value
-  )
+#| label: tbl-sample
+#| tbl-cap: "Characteristics of participants by sleep duration"
 
 knitr::kable(
-  regression_table,
-  digits = 3,
-  caption = "Survey-weighted linear regression of PHQ-9 scores"
+  descriptive_table,
+  digits = 2,
+  col.names = c(
+    "Sleep duration", "N", "Mean age",
+    "Mean PHQ-9", "Female (%)"
+  )
 )
 ```
 
-# Interpretation
+After applying NHANES sampling weights, about **24.5%** of the analytic population was in the short-sleep group, **65.8%** in the 7–9-hour group, and **9.8%** in the long-sleep group. Because these estimates use only people with complete information, they should not automatically be treated as estimates for every U.S. adult.
 
-## Interpretation of Descriptive Results
+## How did depressive symptoms differ by sleep duration?
 
-From the descriptive analysis, I found that adults who reported sleeping 7–9 hours had the lowest average PHQ-9 score (2.87). The mean score was higher among those who slept less than 7 hours (3.57) and those who slept more than 9 hours (3.90).
+I compared the survey-weighted average PHQ-9 score in each sleep group. PHQ-9 is a measure of depressive symptoms rather than a clinical diagnosis; higher values mean more symptoms were reported. Figure 1 shows the pattern.
 
-One thing I found interesting was that the long-sleep group had a slightly higher average PHQ-9 score than the short-sleep group. Before looking at the data, I was mainly interested in whether getting too little sleep was associated with depressive symptoms, but the results suggest that longer sleep duration may also be worth looking at.
+```{r}
+#| label: fig-phq9
+#| fig-cap: "Survey-weighted mean PHQ-9 scores by sleep duration, NHANES 2017-2018"
 
-These are descriptive results, so I cannot tell whether sleep duration itself explains the differences. Other factors, such as age or existing health conditions, could also be related to both sleep and depression. I will explore this further using regression models.
+ggplot(
+  as.data.frame(weighted_phq9),
+  aes(x = sleep_group, y = phq9_score)
+) +
+  geom_col() +
+  geom_text(
+    aes(label = round(phq9_score, 2)),
+    vjust = -0.5
+  ) +
+  labs(
+    x = "Sleep duration",
+    y = "Weighted mean PHQ-9 score"
+  ) +
+  theme_minimal()
 
-## Interpretation of Regression Results
+```
 
-After adjusting for age and sex, both short and long sleep duration were still associated with higher PHQ-9 scores compared with sleeping 7–9 hours.
+The 7–9-hour group had the lowest average score (2.87). Adults sleeping fewer than 7 hours averaged 3.57, and those sleeping more than 9 hours averaged 3.9. I had mainly expected to see a difference for shorter sleep, so I was interested to see that the long-sleep group had the highest mean. This is a descriptive pattern, so it does not tell us why the differences occur.
 
-Adults who reported sleeping less than 7 hours had an average PHQ-9 score about 0.79 points higher than the reference group, while those who slept more than 9 hours scored about 0.99 points higher. Both differences were statistically significant.
 
-I also noticed that the results did not change very much after adjusting for age and sex. The coefficient for short sleep increased slightly, while the coefficient for long sleep decreased a little. This suggests that the overall pattern was not explained by age and sex alone.
+## Did the differences remain after adjusting for age and sex?
 
-One thing that stood out to me was that longer sleep duration was also associated with higher depressive symptom scores. I initially focused more on insufficient sleep, but this result suggests that looking at both ends of the sleep duration distribution may be important.
+Age and sex might be related to both sleep and mental health. To see whether the differences remained after accounting for age and sex, I fitted two survey-weighted regression models, first without adjustment and then with age and sex included. The coefficients below represent differences in average PHQ-9 points, compared with adults sleeping 7–9 hours.
 
-However, these differences are relatively small on the 0–27 PHQ-9 scale. Even though the associations were statistically significant, it is not clear how meaningful these differences are clinically. Also, this analysis cannot tell whether sleep duration directly affects depressive symptoms.
+```{r}
+#| label: tbl-regression
+#| tbl-cap: "Survey-weighted regression results for sleep duration and PHQ-9 scores"
+
+regression_table <- bind_rows(
+  broom::tidy(model1, conf.int = TRUE) |>
+    mutate(model = "Unadjusted"),
+  broom::tidy(model2, conf.int = TRUE) |>
+    mutate(model = "Adjusted")
+) |>
+  filter(grepl("sleep_group", term)) |>
+  select(
+    Model = model,
+    Sleep_group = term,
+    Estimate = estimate,
+    CI_lower = conf.low,
+    CI_upper = conf.high,
+    P_value = p.value
+  )
+
+knitr::kable(regression_table, digits = 3)
+```
+
+In the adjusted model, the short-sleep group averaged 0.79 PHQ-9 points higher than the 7–9-hour group (95% CI: 0.42 to 1.17). The long-sleep group averaged 0.99 points higher (95% CI: 0.65 to 1.34). The estimated differences changed only a little after adjusting for age and sex. This suggests that those two factors alone do not account for the pattern in these data.
+
+
+# Discussion
+The main finding was that adults at both ends of the sleep-duration range reported more depressive symptoms than adults who slept 7–9 hours. Since I had originally focused on too little sleep, the long-sleep result makes me think that looking only at short sleep would miss part of the story.
+
+However, the differences were relatively small, around one point or less on the PHQ-9 scale. Although the results were statistically significant, they may not represent large differences in depressive symptoms. Also, other factors, such as health conditions or lifestyle, may influence both sleep duration and mental health.
+
 
 # Limitations
 
-- **Cross-sectional design:** NHANES is a cross-sectional survey, so I cannot tell whether shorter or longer sleep causes depressive symptoms, or whether depression affects sleep.
+- **Cross-sectional design:** Sleep and depressive symptoms were measured at the same time, so this analysis cannot show which came first or whether one causes the other.
+- **Self-reported measures:** People may not remember their usual sleep duration accurately, and questionnaire responses may not capture all aspects of mental health.
+- **Overlap in measurement:** One PHQ-9 question asks about sleep problems, so the outcome measure itself includes a sleep-related symptom.
+- **Other potential confounders:** The adjusted model includes only age and sex. Factors such as chronic illness, work schedules, and income could affect the relationship.
+- **Missing data:** Participants with incomplete PHQ-9 or sleep information were excluded. If they differ from those included, the estimates may be affected.
+- **Sleep categories:** Grouping hours into three categories simplifies the analysis and may hide differences within groups.
 
-- **Self-reported data:** Both sleep duration and depressive symptoms are self-reported, so the responses may not always be accurate.
+# Conclusion
 
-- **Overlap in measurement:** The PHQ-9 includes a question about sleep problems. This may partly explain why sleep duration and depressive symptom scores are associated.
+In this NHANES 2017–2018 analysis, both shorter and longer reported sleep duration were associated with higher average depressive symptom scores than sleeping 7–9 hours. This pattern was still present after adjusting for age and sex. The results describe an association, not a causal effect, and would benefit from further analysis of other health and social factors.
 
-- **Potential confounding:** I only adjusted for age and sex in my regression model. Other factors, such as chronic health conditions, employment, and income, might also affect the relationship.
+# Data and Reference
 
-- **Missing data:** I excluded participants with missing sleep or PHQ-9 responses. If those participants are different from the people included in the analysis, my results may be affected.
+- [CDC: NHANES 2017–2018 data and documentation](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017)
+- [CDC: NHANES Sample Design](https://wwwn.cdc.gov/nchs/nhanes/tutorials/SampleDesign.aspx)
+- [Zhai et al. (2015), *Sleep Duration and Depression Among Adults: A Meta-Analysis of Prospective Studies*](https://doi.org/10.1002/da.22386)
+
+The source data files are `DEMO_J.xpt`, `SLQ_J.xpt`, and `DPQ_J.xpt`. The project also contains a download script in `data-raw/nhanes/download.R`, so the data acquisition steps can be repeated.

@@ -70,656 +70,189 @@
 
     <section class="section level2"><h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>This analysis explores the relationship between sleep duration and depressive symptoms among U.S. adults using NHANES 2017–2018 data.</p>
-</section><section class="section level2"><h2 id="data-sources">Data Sources<a class="anchor" aria-label="anchor" href="#data-sources"></a>
+<p>How does the amount of sleep people get relate to their mental health? For this part of my project, I looked at sleep duration and depressive symptoms among adults in the United States. I was especially interested in people who sleep fewer than seven hours, but I also wanted to see what the data showed for people who sleep longer than nine hours.</p>
+<p>Previous studies have reported associations between sleep duration and depression in adults (<a href="https://doi.org/10.1002/da.22386" class="external-link">Zhai et al., 2015</a>). My question here is more specific:</p>
+<p><strong>Do adults in different sleep-duration groups report different levels of depressive symptoms, and do those differences remain after accounting for age and sex?</strong></p>
+</section><section class="section level2"><h2 id="data-and-methods">Data and Methods<a class="anchor" aria-label="anchor" href="#data-and-methods"></a>
 </h2>
-<p>The data come from the CDC’s National Health and Nutrition Examination Survey (NHANES), 2017–2018.</p>
-</section><section class="section level2"><h2 id="data-preparation">Data Preparation<a class="anchor" aria-label="anchor" href="#data-preparation"></a>
+<section class="level2"><h3 id="data-source-and-study-sample">Data source and study sample<a class="anchor" aria-label="anchor" href="#data-source-and-study-sample"></a>
+</h3>
+<p>I used publicly available data from the <a href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017" class="external-link">2017–2018 National Health and Nutrition Examination Survey (NHANES)</a>, conducted by the CDC’s National Center for Health Statistics. NHANES uses a complex, multistage probability sample of the U.S. civilian, noninstitutionalized population. The analysis uses the Demographics (<code>DEMO_J</code>), Sleep Disorders (<code>SLQ_J</code>), and Depression Screener (<code>DPQ_J</code>) files, which can be joined using each participant’s <code>SEQN</code> identifier.</p>
+<p>I focused on adults aged 18 and older. There were <strong>5856 adults</strong> in the merged data. Of these, <strong>5032</strong> had the information needed for my analysis, including sleep duration, a complete PHQ-9 score, age, sex, and the survey-design variables.</p>
+</section><section class="level2"><h3 id="measures-and-analysis-plan">Measures and analysis plan<a class="anchor" aria-label="anchor" href="#measures-and-analysis-plan"></a>
+</h3>
+<ul>
+<li>
+<strong>Sleep duration:</strong> I used the reported usual amount of sleep on weekdays or workdays (<code>SLD012</code>). I grouped respondents into fewer than 7 hours, 7–9 hours, and more than 9 hours.</li>
+<li>
+<strong>Depressive symptoms:</strong> I calculated a PHQ-9 score from nine questionnaire items (<code>DPQ010</code>–<code>DPQ090</code>). Scores range from 0 to 27. A higher score indicates more reported depressive symptoms. Responses coded as refusal or “don’t know” were treated as missing, and I calculated the score only when all nine items had valid responses.</li>
+<li>
+<strong>Other variables:</strong> I considered age and sex in the regression analysis.</li>
+</ul>
+<p>I first summarized the sample and compared average PHQ-9 scores across sleep groups. I then ran two survey-weighted linear regressions: one with sleep group alone and another adjusting for age and sex. The 7–9-hour group is the reference category in both models.</p>
+</section></section><section class="section level2"><h2 id="results">Results<a class="anchor" aria-label="anchor" href="#results"></a>
 </h2>
+<section class="level2"><h3 id="who-was-included-in-the-analysis">Who was included in the analysis?<a class="anchor" aria-label="anchor" href="#who-was-included-in-the-analysis"></a>
+</h3>
+<p>The final sample included 5032 adults. Most reported sleeping between 7 and 9 hours on weekdays or workdays. Table 1 shows how the three sleep groups compared before survey weighting. The means and percentages in this table describe the people in the analytic sample; they are not population-weighted estimates.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org" class="external-link">tidyverse</a></span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
-✔ dplyr     1.2.1     ✔ readr     2.2.0
-✔ forcats   1.0.1     ✔ stringr   1.6.0
-✔ ggplot2   4.0.5     ✔ tibble    3.3.1
-✔ lubridate 1.9.5     ✔ tidyr     1.3.2
-✔ purrr     1.2.2
-── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
-✖ dplyr::filter() masks stats::filter()
-✖ dplyr::lag()    masks stats::lag()
-ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://haven.tidyverse.org" class="external-link">haven</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://r-survey.r-forge.r-project.org/survey/" class="external-link">survey</a></span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Loading required package: grid
-Loading required package: Matrix
-
-Attaching package: 'Matrix'
-
-The following objects are masked from 'package:tidyr':
-
-    expand, pack, unpack
-
-Loading required package: survival
-
-Attaching package: 'survey'
-
-The following object is masked from 'package:graphics':
-
-    dotchart</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://here.r-lib.org/" class="external-link">here</a></span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>here() starts at /Users/island/Desktop/finalproject</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">demo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://haven.tidyverse.org/reference/read_xpt.html" class="external-link">read_xpt</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://here.r-lib.org/reference/here.html" class="external-link">here</a></span><span class="op">(</span><span class="st">"data-raw"</span>, <span class="st">"nhanes"</span>, <span class="st">"DEMO_J.xpt"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">sleep</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://haven.tidyverse.org/reference/read_xpt.html" class="external-link">read_xpt</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://here.r-lib.org/reference/here.html" class="external-link">here</a></span><span class="op">(</span><span class="st">"data-raw"</span>, <span class="st">"nhanes"</span>, <span class="st">"SLQ_J.xpt"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">depression</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://haven.tidyverse.org/reference/read_xpt.html" class="external-link">read_xpt</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://here.r-lib.org/reference/here.html" class="external-link">here</a></span><span class="op">(</span><span class="st">"data-raw"</span>, <span class="st">"nhanes"</span>, <span class="st">"DPQ_J.xpt"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">demo</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 9254   46</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">sleep</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 6161   11</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">depression</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 5533   11</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">demo</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">SEQN</span>, <span class="va">RIDAGEYR</span>, <span class="va">RIAGENDR</span>,</span>
-<span>         <span class="va">WTMEC2YR</span>, <span class="va">SDMVPSU</span>, <span class="va">SDMVSTRA</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 6
-   SEQN RIDAGEYR RIAGENDR WTMEC2YR SDMVPSU SDMVSTRA
-  &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;
-1 93703        2        2    8540.       2      145
-2 93704        2        1   42567.       1      143
-3 93705       66        2    8338.       2      145
-4 93706       18        1    8723.       2      134
-5 93707       13        1    7065.       1      138
-6 93708       66        2   14372.       2      138</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sleep</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">SEQN</span>, <span class="va">SLD012</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 2
-   SEQN SLD012
-  &lt;dbl&gt;  &lt;dbl&gt;
-1 93705    8
-2 93706   10.5
-3 93708    8
-4 93709    7
-5 93711    7
-6 93712    7.5</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">depression</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">SEQN</span>, <span class="va">DPQ010</span><span class="op">:</span><span class="va">DPQ090</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 10
-   SEQN DPQ010 DPQ020 DPQ030 DPQ040 DPQ050 DPQ060 DPQ070 DPQ080 DPQ090
-  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
-1 93705      0      0      0      0      0      0      0      0      0
-2 93706      0      0      0      0      0      0      0      0      0
-3 93708      0      0      0      0      0      0      0      0      0
-4 93709     NA     NA     NA     NA     NA     NA     NA     NA     NA
-5 93711      1      0      1      0      0      0      0      0      0
-6 93712      0      0      1      0      0      0      0      0      0</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">nhanes</span> <span class="op">&lt;-</span> <span class="va">demo</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">sleep</span>, by <span class="op">=</span> <span class="st">"SEQN"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">depression</span>, by <span class="op">=</span> <span class="st">"SEQN"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">nhanes_adults</span> <span class="op">&lt;-</span> <span class="va">nhanes</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">RIDAGEYR</span> <span class="op">&gt;=</span> <span class="fl">18</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">nhanes_adults</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 5856</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">nhanes_adults</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
-<span>    n_total <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>    missing_sleep <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">SLD012</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    missing_depression <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">DPQ010</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 3
-  n_total missing_sleep missing_depression
-    &lt;int&gt;         &lt;int&gt;              &lt;int&gt;
-1    5856            47                762</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb23"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">phq_vars</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"DPQ%03d"</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">90</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">nhanes_clean</span> <span class="op">&lt;-</span> <span class="va">nhanes_adults</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html" class="external-link">across</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">all_of</a></span><span class="op">(</span><span class="va">phq_vars</span><span class="op">)</span>,</span>
-<span>      <span class="op">~</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html" class="external-link">if_else</a></span><span class="op">(</span><span class="va">.x</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fl">0</span><span class="op">:</span><span class="fl">3</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">.x</span><span class="op">)</span>, <span class="cn">NA_real_</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    phq9_score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/colSums-methods.html" class="external-link">rowSums</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="https://dplyr.tidyverse.org/reference/pick.html" class="external-link">pick</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">all_of</a></span><span class="op">(</span><span class="va">phq_vars</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>      na.rm <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    sleep_hours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">SLD012</span><span class="op">)</span>,</span>
-<span>    age <span class="op">=</span> <span class="va">RIDAGEYR</span>,</span>
-<span>    sex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span></span>
-<span>      <span class="va">RIAGENDR</span>,</span>
-<span>      levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>      labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Male"</span>, <span class="st">"Female"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">nhanes_clean</span><span class="op">$</span><span class="va">phq9_score</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs
-  0.000   0.000   2.000   3.241   5.000  25.000     788 </code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb25"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">nhanes_clean</span><span class="op">$</span><span class="va">sleep_hours</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs
-  2.000   7.000   8.000   7.638   8.500  14.000      47 </code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb27"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">nhanes_clean</span> <span class="op">&lt;-</span> <span class="va">nhanes_clean</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    sleep_group <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
-<span>      <span class="va">sleep_hours</span> <span class="op">&lt;</span> <span class="fl">7</span> <span class="op">~</span> <span class="st">"Short (&lt;7 hours)"</span>,</span>
-<span>      <span class="va">sleep_hours</span> <span class="op">&gt;=</span> <span class="fl">7</span> <span class="op">&amp;</span> <span class="va">sleep_hours</span> <span class="op">&lt;=</span> <span class="fl">9</span> <span class="op">~</span> <span class="st">"7-9 hours"</span>,</span>
-<span>      <span class="va">sleep_hours</span> <span class="op">&gt;</span> <span class="fl">9</span> <span class="op">~</span> <span class="st">"Long (&gt;9 hours)"</span>,</span>
-<span>      <span class="cn">TRUE</span> <span class="op">~</span> <span class="cn">NA_character_</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    sleep_group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span></span>
-<span>      <span class="va">sleep_group</span>,</span>
-<span>      levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>        <span class="st">"Short (&lt;7 hours)"</span>,</span>
-<span>        <span class="st">"7-9 hours"</span>,</span>
-<span>        <span class="st">"Long (&gt;9 hours)"</span></span>
-<span>      <span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">nhanes_clean</span><span class="op">$</span><span class="va">sleep_group</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Short (&lt;7 hours)        7-9 hours  Long (&gt;9 hours)             &lt;NA&gt;
-            1440             3652              717               47 </code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb29"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">nhanes_clean</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
-<span>    total_adults <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>    missing_sleep <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">sleep_hours</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    missing_phq9 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">phq9_score</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    complete_cases <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span></span>
-<span>      <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">sleep_group</span><span class="op">)</span> <span class="op">&amp;</span></span>
-<span>      <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">phq9_score</span><span class="op">)</span> <span class="op">&amp;</span></span>
-<span>      <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span> <span class="op">&amp;</span></span>
-<span>      <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span> <span class="op">&amp;</span></span>
-<span>      <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">WTMEC2YR</span><span class="op">)</span> <span class="op">&amp;</span></span>
-<span>      <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">SDMVPSU</span><span class="op">)</span> <span class="op">&amp;</span></span>
-<span>      <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">SDMVSTRA</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 4
-  total_adults missing_sleep missing_phq9 complete_cases
-         &lt;int&gt;         &lt;int&gt;        &lt;int&gt;          &lt;int&gt;
-1         5856            47          788           5032</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb31"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">nhanes_analysis</span> <span class="op">&lt;-</span> <span class="va">nhanes_clean</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span></span>
-<span>    <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">sleep_group</span><span class="op">)</span>,</span>
-<span>    <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">phq9_score</span><span class="op">)</span>,</span>
-<span>    <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
-<span>    <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span>,</span>
-<span>    <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">WTMEC2YR</span><span class="op">)</span>,</span>
-<span>    <span class="va">WTMEC2YR</span> <span class="op">&gt;</span> <span class="fl">0</span>,</span>
-<span>    <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">SDMVPSU</span><span class="op">)</span>,</span>
-<span>    <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">SDMVSTRA</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">nhanes_analysis</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 5032</code></pre>
-</div>
-</div>
-</section><section class="section level2"><h2 id="descriptive-statistics">Descriptive Statistics<a class="anchor" aria-label="anchor" href="#descriptive-statistics"></a>
-</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb33"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">descriptive_table</span> <span class="op">&lt;-</span> <span class="va">nhanes_analysis</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">sleep_group</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
-<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>    mean_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
-<span>    mean_phq9 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">phq9_score</span><span class="op">)</span>,</span>
-<span>    sd_phq9 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">phq9_score</span><span class="op">)</span>,</span>
-<span>    median_phq9 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">phq9_score</span><span class="op">)</span>,</span>
-<span>    female_percent <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">sex</span> <span class="op">==</span> <span class="st">"Female"</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>,</span>
-<span>    .groups <span class="op">=</span> <span class="st">"drop"</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
-<span>  <span class="va">descriptive_table</span>,</span>
-<span>  digits <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>  caption <span class="op">=</span> <span class="st">"Unweighted descriptive statistics by sleep duration"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<div id="tbl-sample" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 1: Characteristics of participants by sleep duration
+</figcaption><div aria-describedby="tbl-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table caption-top">
-<caption>Unweighted descriptive statistics by sleep duration</caption>
-<colgroup>
-<col style="width: 22%">
-<col style="width: 6%">
-<col style="width: 11%">
-<col style="width: 13%">
-<col style="width: 10%">
-<col style="width: 15%">
-<col style="width: 19%">
-</colgroup>
+<table class="table do-not-create-environment cell caption-top">
 <thead><tr class="header">
-<th style="text-align: left;">sleep_group</th>
-<th style="text-align: right;">n</th>
-<th style="text-align: right;">mean_age</th>
-<th style="text-align: right;">mean_phq9</th>
-<th style="text-align: right;">sd_phq9</th>
-<th style="text-align: right;">median_phq9</th>
-<th style="text-align: right;">female_percent</th>
+<th style="text-align: left;">Sleep duration</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Mean age</th>
+<th style="text-align: right;">Mean PHQ-9</th>
+<th style="text-align: right;">Female (%)</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Short (&lt;7 hours)</td>
-<td style="text-align: right;">1282</td>
-<td style="text-align: right;">49.14</td>
-<td style="text-align: right;">3.56</td>
-<td style="text-align: right;">4.43</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">44.93</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">7-9 hours</td>
 <td style="text-align: right;">3172</td>
 <td style="text-align: right;">49.60</td>
 <td style="text-align: right;">2.94</td>
-<td style="text-align: right;">3.97</td>
-<td style="text-align: right;">1</td>
 <td style="text-align: right;">52.81</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Short (&lt;7 hours)</td>
+<td style="text-align: right;">1282</td>
+<td style="text-align: right;">49.14</td>
+<td style="text-align: right;">3.56</td>
+<td style="text-align: right;">44.93</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Long (&gt;9 hours)</td>
 <td style="text-align: right;">578</td>
 <td style="text-align: right;">49.93</td>
 <td style="text-align: right;">3.96</td>
-<td style="text-align: right;">4.84</td>
-<td style="text-align: right;">2</td>
 <td style="text-align: right;">56.06</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb34"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">nhanes_design</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svydesign.html" class="external-link">svydesign</a></span><span class="op">(</span></span>
-<span>  ids <span class="op">=</span> <span class="op">~</span><span class="va">SDMVPSU</span>,</span>
-<span>  strata <span class="op">=</span> <span class="op">~</span><span class="va">SDMVSTRA</span>,</span>
-<span>  weights <span class="op">=</span> <span class="op">~</span><span class="va">WTMEC2YR</span>,</span>
-<span>  nest <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  data <span class="op">=</span> <span class="va">nhanes_analysis</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">weighted_phq9</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html" class="external-link">svyby</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">phq9_score</span>,</span>
-<span>  <span class="op">~</span><span class="va">sleep_group</span>,</span>
-<span>  design <span class="op">=</span> <span class="va">nhanes_design</span>,</span>
-<span>  FUN <span class="op">=</span> <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html" class="external-link">svymean</a></span>,</span>
-<span>  na.rm <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  vartype <span class="op">=</span> <span class="st">"se"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">weighted_phq9</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                      sleep_group phq9_score        se
-Short (&lt;7 hours) Short (&lt;7 hours)   3.566618 0.1561868
-7-9 hours               7-9 hours   2.870002 0.0755889
-Long (&gt;9 hours)   Long (&gt;9 hours)   3.895675 0.1647824</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb36"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">weighted_sleep</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html" class="external-link">svymean</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">sleep_group</span>,</span>
-<span>  design <span class="op">=</span> <span class="va">nhanes_design</span>,</span>
-<span>  na.rm <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">weighted_sleep</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                                mean     SE
-sleep_groupShort (&lt;7 hours) 0.244613 0.0116
-sleep_group7-9 hours        0.657746 0.0125
-sleep_groupLong (&gt;9 hours)  0.097641 0.0051</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb38"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">weighted_sleep</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>sleep_groupShort (&lt;7 hours)        sleep_group7-9 hours
-                       24.5                        65.8
- sleep_groupLong (&gt;9 hours)
-                        9.8 </code></pre>
-</div>
-</div>
-</section><section class="section level2"><h2 id="data-visualization">Data Visualization<a class="anchor" aria-label="anchor" href="#data-visualization"></a>
-</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb40"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Figure 1: Weighted mean PHQ-9 by sleep duration</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">plot_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">weighted_phq9</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    ci_lower <span class="op">=</span> <span class="va">phq9_score</span> <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">se</span>,</span>
-<span>    ci_upper <span class="op">=</span> <span class="va">phq9_score</span> <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">se</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span></span>
-<span>  <span class="va">plot_data</span>,</span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">sleep_group</span>, y <span class="op">=</span> <span class="va">phq9_score</span><span class="op">)</span></span>
-<span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span></span>
-<span>    width <span class="op">=</span> <span class="fl">0.6</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
-<span>    title <span class="op">=</span> <span class="st">"Depressive Symptoms by Sleep Duration"</span>,</span>
-<span>    subtitle <span class="op">=</span> <span class="st">"NHANES 2017-2018, U.S. adults"</span>,</span>
-<span>    x <span class="op">=</span> <span class="st">"Sleep duration"</span>,</span>
-<span>    y <span class="op">=</span> <span class="st">"Survey-weighted mean PHQ-9 score"</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output-display">
-<div>
-<figure><p><img src="nhanes-analysis_files/figure-html/unnamed-chunk-10-1.png" width="672"></p>
 </figure>
 </div>
 </div>
-</div>
-</section><section class="section level2"><h2 id="statistical-analysis">Statistical Analysis<a class="anchor" aria-label="anchor" href="#statistical-analysis"></a>
-</h2>
+<p>After applying NHANES sampling weights, about <strong>24.5%</strong> of the analytic population was in the short-sleep group, <strong>65.8%</strong> in the 7–9-hour group, and <strong>9.8%</strong> in the long-sleep group. Because these estimates use only people with complete information, they should not automatically be treated as estimates for every U.S. adult.</p>
+</section><section class="level2"><h3 id="how-did-depressive-symptoms-differ-by-sleep-duration">How did depressive symptoms differ by sleep duration?<a class="anchor" aria-label="anchor" href="#how-did-depressive-symptoms-differ-by-sleep-duration"></a>
+</h3>
+<p>I compared the survey-weighted average PHQ-9 score in each sleep group. PHQ-9 is a measure of depressive symptoms rather than a clinical diagnosis; higher values mean more symptoms were reported. Figure 1 shows the pattern.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb41"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">nhanes_analysis</span> <span class="op">&lt;-</span> <span class="va">nhanes_analysis</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    sleep_group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/relevel.html" class="external-link">relevel</a></span><span class="op">(</span></span>
-<span>      <span class="va">sleep_group</span>,</span>
-<span>      ref <span class="op">=</span> <span class="st">"7-9 hours"</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="va">nhanes_design</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svydesign.html" class="external-link">svydesign</a></span><span class="op">(</span></span>
-<span>  ids <span class="op">=</span> <span class="op">~</span><span class="va">SDMVPSU</span>,</span>
-<span>  strata <span class="op">=</span> <span class="op">~</span><span class="va">SDMVSTRA</span>,</span>
-<span>  weights <span class="op">=</span> <span class="op">~</span><span class="va">WTMEC2YR</span>,</span>
-<span>  nest <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  data <span class="op">=</span> <span class="va">nhanes_analysis</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb42"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Model 1: Unadjusted association</span></span>
-<span><span class="va">model1</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyglm.html" class="external-link">svyglm</a></span><span class="op">(</span></span>
-<span>  <span class="va">phq9_score</span> <span class="op">~</span> <span class="va">sleep_group</span>,</span>
-<span>  design <span class="op">=</span> <span class="va">nhanes_design</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Model 2: Adjusted for age and sex</span></span>
-<span><span class="va">model2</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyglm.html" class="external-link">svyglm</a></span><span class="op">(</span></span>
-<span>  <span class="va">phq9_score</span> <span class="op">~</span> <span class="va">sleep_group</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">sex</span>,</span>
-<span>  design <span class="op">=</span> <span class="va">nhanes_design</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">model1</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-svyglm(formula = phq9_score ~ sleep_group, design = nhanes_design)
-
-Survey design:
-survey::svydesign(ids = ~SDMVPSU, strata = ~SDMVSTRA, weights = ~WTMEC2YR,
-    nest = TRUE, data = nhanes_analysis)
-
-Coefficients:
-                            Estimate Std. Error t value Pr(&gt;|t|)
-(Intercept)                  2.87000    0.07559  37.969 1.05e-14 ***
-sleep_groupShort (&lt;7 hours)  0.69662    0.15825   4.402 0.000715 ***
-sleep_groupLong (&gt;9 hours)   1.02567    0.15327   6.692 1.49e-05 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-(Dispersion parameter for gaussian family taken to be 16.16981)
-
-Number of Fisher Scoring iterations: 2</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb44"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">model2</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-svyglm(formula = phq9_score ~ sleep_group + age + sex, design = nhanes_design)
-
-Survey design:
-survey::svydesign(ids = ~SDMVPSU, strata = ~SDMVSTRA, weights = ~WTMEC2YR,
-    nest = TRUE, data = nhanes_analysis)
-
-Coefficients:
-                             Estimate Std. Error t value Pr(&gt;|t|)
-(Intercept)                  2.873588   0.180825  15.892 6.20e-09 ***
-sleep_groupShort (&lt;7 hours)  0.792157   0.171439   4.621 0.000740 ***
-sleep_groupLong (&gt;9 hours)   0.992295   0.156892   6.325 5.64e-05 ***
-age                         -0.010384   0.004436  -2.341 0.039102 *
-sexFemale                    0.906901   0.160883   5.637 0.000152 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-(Dispersion parameter for gaussian family taken to be 15.93907)
-
-Number of Fisher Scoring iterations: 2</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb46"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">results1</span> <span class="op">&lt;-</span> <span class="fu">broom</span><span class="fu">::</span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy</a></span><span class="op">(</span></span>
-<span>  <span class="va">model1</span>,</span>
-<span>  conf.int <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>model <span class="op">=</span> <span class="st">"Unadjusted"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">results2</span> <span class="op">&lt;-</span> <span class="fu">broom</span><span class="fu">::</span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy</a></span><span class="op">(</span></span>
-<span>  <span class="va">model2</span>,</span>
-<span>  conf.int <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>model <span class="op">=</span> <span class="st">"Adjusted for age and sex"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">regression_table</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span></span>
-<span>  <span class="va">results1</span>,</span>
-<span>  <span class="va">results2</span></span>
-<span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span></span>
-<span>    <span class="va">model</span>,</span>
-<span>    <span class="va">term</span>,</span>
-<span>    <span class="va">estimate</span>,</span>
-<span>    <span class="va">std.error</span>,</span>
-<span>    <span class="va">conf.low</span>,</span>
-<span>    <span class="va">conf.high</span>,</span>
-<span>    <span class="va">p.value</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
-<span>  <span class="va">regression_table</span>,</span>
-<span>  digits <span class="op">=</span> <span class="fl">3</span>,</span>
-<span>  caption <span class="op">=</span> <span class="st">"Survey-weighted linear regression of PHQ-9 scores"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
-<table class="table caption-top">
-<caption>Survey-weighted linear regression of PHQ-9 scores</caption>
+<div id="fig-phq9" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-phq9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nhanes-analysis_files/figure-html/fig-phq9-1.png" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phq9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 1: Survey-weighted mean PHQ-9 scores by sleep duration, NHANES 2017-2018
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>The 7–9-hour group had the lowest average score (2.87). Adults sleeping fewer than 7 hours averaged 3.57, and those sleeping more than 9 hours averaged 3.9. I had mainly expected to see a difference for shorter sleep, so I was interested to see that the long-sleep group had the highest mean. This is a descriptive pattern, so it does not tell us why the differences occur.</p>
+</section><section class="level2"><h3 id="did-the-differences-remain-after-adjusting-for-age-and-sex">Did the differences remain after adjusting for age and sex?<a class="anchor" aria-label="anchor" href="#did-the-differences-remain-after-adjusting-for-age-and-sex"></a>
+</h3>
+<p>Age and sex might be related to both sleep and mental health. To see whether the differences remained after accounting for age and sex, I fitted two survey-weighted regression models, first without adjustment and then with age and sex included. The coefficients below represent differences in average PHQ-9 points, compared with adults sleeping 7–9 hours.</p>
+<div class="cell">
+<div id="tbl-regression" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-regression-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 2: Survey-weighted regression results for sleep duration and PHQ-9 scores
+</figcaption><div aria-describedby="tbl-regression-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table do-not-create-environment cell caption-top">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 28%">
-<col style="width: 9%">
+<col style="width: 14%">
+<col style="width: 37%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
 <col style="width: 10%">
-<col style="width: 9%">
-<col style="width: 10%">
-<col style="width: 8%">
 </colgroup>
 <thead><tr class="header">
-<th style="text-align: left;">model</th>
-<th style="text-align: left;">term</th>
-<th style="text-align: right;">estimate</th>
-<th style="text-align: right;">std.error</th>
-<th style="text-align: right;">conf.low</th>
-<th style="text-align: right;">conf.high</th>
-<th style="text-align: right;">p.value</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Sleep_group</th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">CI_lower</th>
+<th style="text-align: right;">CI_upper</th>
+<th style="text-align: right;">P_value</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Unadjusted</td>
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: right;">2.870</td>
-<td style="text-align: right;">0.076</td>
-<td style="text-align: right;">2.707</td>
-<td style="text-align: right;">3.033</td>
-<td style="text-align: right;">0.000</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Unadjusted</td>
 <td style="text-align: left;">sleep_groupShort (&lt;7 hours)</td>
 <td style="text-align: right;">0.697</td>
-<td style="text-align: right;">0.158</td>
 <td style="text-align: right;">0.355</td>
 <td style="text-align: right;">1.039</td>
 <td style="text-align: right;">0.001</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Unadjusted</td>
 <td style="text-align: left;">sleep_groupLong (&gt;9 hours)</td>
 <td style="text-align: right;">1.026</td>
-<td style="text-align: right;">0.153</td>
 <td style="text-align: right;">0.695</td>
 <td style="text-align: right;">1.357</td>
 <td style="text-align: right;">0.000</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">Adjusted for age and sex</td>
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: right;">2.874</td>
-<td style="text-align: right;">0.181</td>
-<td style="text-align: right;">2.476</td>
-<td style="text-align: right;">3.272</td>
-<td style="text-align: right;">0.000</td>
-</tr>
 <tr class="odd">
-<td style="text-align: left;">Adjusted for age and sex</td>
+<td style="text-align: left;">Adjusted</td>
 <td style="text-align: left;">sleep_groupShort (&lt;7 hours)</td>
 <td style="text-align: right;">0.792</td>
-<td style="text-align: right;">0.171</td>
 <td style="text-align: right;">0.415</td>
 <td style="text-align: right;">1.169</td>
 <td style="text-align: right;">0.001</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Adjusted for age and sex</td>
+<td style="text-align: left;">Adjusted</td>
 <td style="text-align: left;">sleep_groupLong (&gt;9 hours)</td>
 <td style="text-align: right;">0.992</td>
-<td style="text-align: right;">0.157</td>
 <td style="text-align: right;">0.647</td>
 <td style="text-align: right;">1.338</td>
-<td style="text-align: right;">0.000</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Adjusted for age and sex</td>
-<td style="text-align: left;">age</td>
-<td style="text-align: right;">-0.010</td>
-<td style="text-align: right;">0.004</td>
-<td style="text-align: right;">-0.020</td>
-<td style="text-align: right;">-0.001</td>
-<td style="text-align: right;">0.039</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Adjusted for age and sex</td>
-<td style="text-align: left;">sexFemale</td>
-<td style="text-align: right;">0.907</td>
-<td style="text-align: right;">0.161</td>
-<td style="text-align: right;">0.553</td>
-<td style="text-align: right;">1.261</td>
 <td style="text-align: right;">0.000</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-</section><section class="section level2"><h2 id="interpretation">Interpretation<a class="anchor" aria-label="anchor" href="#interpretation"></a>
+</figure>
+</div>
+</div>
+<p>In the adjusted model, the short-sleep group averaged 0.79 PHQ-9 points higher than the 7–9-hour group (95% CI: 0.42 to 1.17). The long-sleep group averaged 0.99 points higher (95% CI: 0.65 to 1.34). The estimated differences changed only a little after adjusting for age and sex. This suggests that those two factors alone do not account for the pattern in these data.</p>
+</section></section><section class="section level2"><h2 id="discussion">Discussion<a class="anchor" aria-label="anchor" href="#discussion"></a>
 </h2>
-<section class="level2"><h3 id="interpretation-of-descriptive-results">Interpretation of Descriptive Results<a class="anchor" aria-label="anchor" href="#interpretation-of-descriptive-results"></a>
-</h3>
-<p>From the descriptive analysis, I found that adults who reported sleeping 7–9 hours had the lowest average PHQ-9 score (2.87). The mean score was higher among those who slept less than 7 hours (3.57) and those who slept more than 9 hours (3.90).</p>
-<p>One thing I found interesting was that the long-sleep group had a slightly higher average PHQ-9 score than the short-sleep group. Before looking at the data, I was mainly interested in whether getting too little sleep was associated with depressive symptoms, but the results suggest that longer sleep duration may also be worth looking at.</p>
-<p>These are descriptive results, so I cannot tell whether sleep duration itself explains the differences. Other factors, such as age or existing health conditions, could also be related to both sleep and depression. I will explore this further using regression models.</p>
-</section><section class="level2"><h3 id="interpretation-of-regression-results">Interpretation of Regression Results<a class="anchor" aria-label="anchor" href="#interpretation-of-regression-results"></a>
-</h3>
-<p>After adjusting for age and sex, both short and long sleep duration were still associated with higher PHQ-9 scores compared with sleeping 7–9 hours.</p>
-<p>Adults who reported sleeping less than 7 hours had an average PHQ-9 score about 0.79 points higher than the reference group, while those who slept more than 9 hours scored about 0.99 points higher. Both differences were statistically significant.</p>
-<p>I also noticed that the results did not change very much after adjusting for age and sex. The coefficient for short sleep increased slightly, while the coefficient for long sleep decreased a little. This suggests that the overall pattern was not explained by age and sex alone.</p>
-<p>One thing that stood out to me was that longer sleep duration was also associated with higher depressive symptom scores. I initially focused more on insufficient sleep, but this result suggests that looking at both ends of the sleep duration distribution may be important.</p>
-<p>However, these differences are relatively small on the 0–27 PHQ-9 scale. Even though the associations were statistically significant, it is not clear how meaningful these differences are clinically. Also, this analysis cannot tell whether sleep duration directly affects depressive symptoms.</p>
-</section></section><section class="section level2"><h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
+<p>The main finding was that adults at both ends of the sleep-duration range reported more depressive symptoms than adults who slept 7–9 hours. Since I had originally focused on too little sleep, the long-sleep result makes me think that looking only at short sleep would miss part of the story.</p>
+<p>However, the differences were relatively small, around one point or less on the PHQ-9 scale. Although the results were statistically significant, they may not represent large differences in depressive symptoms. Also, other factors, such as health conditions or lifestyle, may influence both sleep duration and mental health.</p>
+</section><section class="section level2"><h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
 </h2>
 <ul>
-<li><p><strong>Cross-sectional design:</strong> NHANES is a cross-sectional survey, so I cannot tell whether shorter or longer sleep causes depressive symptoms, or whether depression affects sleep.</p></li>
-<li><p><strong>Self-reported data:</strong> Both sleep duration and depressive symptoms are self-reported, so the responses may not always be accurate.</p></li>
-<li><p><strong>Overlap in measurement:</strong> The PHQ-9 includes a question about sleep problems. This may partly explain why sleep duration and depressive symptom scores are associated.</p></li>
-<li><p><strong>Potential confounding:</strong> I only adjusted for age and sex in my regression model. Other factors, such as chronic health conditions, employment, and income, might also affect the relationship.</p></li>
-<li><p><strong>Missing data:</strong> I excluded participants with missing sleep or PHQ-9 responses. If those participants are different from the people included in the analysis, my results may be affected.</p></li>
-</ul></section><script id="quarto-html-after-body" type="application/javascript">
+<li>
+<strong>Cross-sectional design:</strong> Sleep and depressive symptoms were measured at the same time, so this analysis cannot show which came first or whether one causes the other.</li>
+<li>
+<strong>Self-reported measures:</strong> People may not remember their usual sleep duration accurately, and questionnaire responses may not capture all aspects of mental health.</li>
+<li>
+<strong>Overlap in measurement:</strong> One PHQ-9 question asks about sleep problems, so the outcome measure itself includes a sleep-related symptom.</li>
+<li>
+<strong>Other potential confounders:</strong> The adjusted model includes only age and sex. Factors such as chronic illness, work schedules, and income could affect the relationship.</li>
+<li>
+<strong>Missing data:</strong> Participants with incomplete PHQ-9 or sleep information were excluded. If they differ from those included, the estimates may be affected.</li>
+<li>
+<strong>Sleep categories:</strong> Grouping hours into three categories simplifies the analysis and may hide differences within groups.</li>
+</ul></section><section class="section level2"><h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
+</h2>
+<p>In this NHANES 2017–2018 analysis, both shorter and longer reported sleep duration were associated with higher average depressive symptom scores than sleeping 7–9 hours. This pattern was still present after adjusting for age and sex. The results describe an association, not a causal effect, and would benefit from further analysis of other health and social factors.</p>
+</section><section class="section level2"><h2 id="data-and-reference">Data and Reference<a class="anchor" aria-label="anchor" href="#data-and-reference"></a>
+</h2>
+<ul>
+<li><a href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017" class="external-link">CDC: NHANES 2017–2018 data and documentation</a></li>
+<li><a href="https://wwwn.cdc.gov/nchs/nhanes/tutorials/SampleDesign.aspx" class="external-link">CDC: NHANES Sample Design</a></li>
+<li><a href="https://doi.org/10.1002/da.22386" class="external-link">Zhai et al. (2015), <em>Sleep Duration and Depression Among Adults: A Meta-Analysis of Prospective Studies</em></a></li>
+</ul>
+<p>The source data files are <code>DEMO_J.xpt</code>, <code>SLQ_J.xpt</code>, and <code>DPQ_J.xpt</code>. The project also contains a download script in <code>data-raw/nhanes/download.R</code>, so the data acquisition steps can be repeated.</p>
+</section><script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
     const mode = bsSheetEl.getAttribute("data-mode");
