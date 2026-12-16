@@ -53,3 +53,12 @@ Both datasets are publicly available from the CDC:
 - [National YRBS 2023](https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html)
 
 The data files and analysis code are included in this GitHub repository. Each report also describes the study sample, statistical methods, results, and limitations.
+
+
+## Use of AI
+
+**Model:** ChatGPT-6 
+
+**Prompt:** Why can I read NHANES data directly using `read_xpt()`, but can't read the YRBS data? How to import and clean the YRBS file?
+
+I learned that NHANES provides SAS transport files that can be imported directly into R, while the YRBS data are stored in a fixed-width text format that requires variable positions from the SAS input program. This helped me understand why the two datasets needed different data preparation steps.
