@@ -1,4 +1,6 @@
-# Sleep and Mental Health
+# finalproject
+
+## Sleep and Mental Health
 
 This is my final project for BST260. I explored the relationship between sleep duration and mental health among adults and high school students in the United States using two publicly available datasets from the CDC.
 

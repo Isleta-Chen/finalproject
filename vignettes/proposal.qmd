@@ -29,7 +29,7 @@ NHANES uses a cross-sectional study design and a multistage probability sample t
 
 I plan to focus on adults aged 18 and older and compare depressive symptoms across different sleep duration groups. Since NHANES uses a complex sampling design, I will need to account for survey weights, clustering, and stratification in my analysis.
 
-Data source: https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017
+Data source: [CDC NHANES 2017–2018](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017)
 
 ## Dataset 2: Youth Risk Behavior Survey (YRBS) 2023
 For my second analysis, I plan to use the 2023 National Youth Risk Behavior Survey (YRBS), which is also conducted by the CDC. The data are publicly available through the CDC YRBS website, along with a user guide and documentation. I plan to download the national dataset and use R to explore the variables related to sleep duration, mental health, sex, and grade level.
@@ -40,7 +40,8 @@ I think this dataset is a good fit for my second research question because it as
 
 I will also consider the survey weights and sampling design when analyzing the data. Since the survey only includes students attending school, the results may not apply to all adolescents in the United States.
 
-Data source: https://www.cdc.gov/yrbs/data/
+Data source: [CDC YRBS](https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html)
+
 
 ## Use of AI
 I used ChatGPT-6 to help me understand the data sources and study designs of NHANES and YRBS, especially how their sampling methods relate to my proposed analyses.

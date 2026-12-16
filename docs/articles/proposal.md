@@ -58,8 +58,8 @@ symptoms across different sleep duration groups. Since NHANES uses a
 complex sampling design, I will need to account for survey weights,
 clustering, and stratification in my analysis.
 
-Data source:
-https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017
+Data source: [CDC NHANES
+2017–2018](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017)
 
 ### Dataset 2: Youth Risk Behavior Survey (YRBS) 2023
 
@@ -86,7 +86,8 @@ analyzing the data. Since the survey only includes students attending
 school, the results may not apply to all adolescents in the United
 States.
 
-Data source: https://www.cdc.gov/yrbs/data/
+Data source: [CDC
+YRBS](https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html)
 
 ### Use of AI
 
