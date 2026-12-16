@@ -23,7 +23,7 @@ I used the National Health and Nutrition Examination Survey (NHANES) to examine 
 
 Adults who slept 7–9 hours had the lowest average PHQ-9 score. Both shorter and longer sleep duration were associated with higher depressive symptom scores, even after adjusting for age and sex.
 
-[Read the NHANES Analysis](articles/nhanes-analysis.html)
+[Read the NHANES Analysis](https://isleta-chen.github.io/finalproject/articles/nhanes-analysis.html)
 
 ### YRBS 2023: U.S. High School Students
 
@@ -31,7 +31,7 @@ I used the National Youth Risk Behavior Survey (YRBS) to examine sleep duration 
 
 Among students sleeping less than 8 hours on school nights, 32.0% reported poor mental health most of the time or always, compared with 18.1% of students sleeping at least 8 hours. After adjusting for sex and grade, students sleeping less than 8 hours had higher odds of reporting poor mental health (OR = 2.12).
 
-[Read the YRBS Analysis](articles/yrbs-analysis.html)
+[Read the YRBS Analysis](https://isleta-chen.github.io/finalproject/articles/yrbs-analysis.html)
 
 ## Methods
 
