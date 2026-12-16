@@ -32,7 +32,7 @@ shorter and longer sleep duration were associated with higher depressive
 symptom scores, even after adjusting for age and sex.
 
 [Read the NHANES
-Analysis](https://github.com/Isleta-Chen/finalproject/articles/nhanes-analysis.md)
+Analysis](https://isleta-chen.github.io/finalproject/articles/nhanes-analysis.md)
 
 ### YRBS 2023: U.S. High School Students
 
@@ -47,7 +47,7 @@ grade, students sleeping less than 8 hours had higher odds of reporting
 poor mental health (OR = 2.12).
 
 [Read the YRBS
-Analysis](https://github.com/Isleta-Chen/finalproject/articles/yrbs-analysis.md)
+Analysis](https://isleta-chen.github.io/finalproject/articles/yrbs-analysis.md)
 
 ## Methods
 
@@ -61,12 +61,12 @@ age groups and use different measures of mental health.
 ## Project Reports
 
 - [Project
-  Proposal](https://github.com/Isleta-Chen/finalproject/articles/proposal.md)
+  Proposal](https://isleta-chen.github.io/finalproject/articles/proposal.html)
 - [NHANES Analysis: Sleep Duration and Depressive Symptoms Among U.S.
-  Adults](https://github.com/Isleta-Chen/finalproject/articles/nhanes-analysis.md)
+  Adults](https://isleta-chen.github.io/finalproject/articles/nhanes-analysis.html)
 - [YRBS Analysis: Sleep Duration and Poor Mental Health Among U.S. High
   School
-  Students](https://github.com/Isleta-Chen/finalproject/articles/yrbs-analysis.md)
+  Students](https://isleta-chen.github.io/finalproject/articles/yrbs-analysis.html)
 
 ## Data Sources
 
@@ -85,14 +85,14 @@ results, and limitations.
 
 ## All functions
 
-- [`cdcfiremort`](https://github.com/Isleta-Chen/finalproject/reference/cdcfiremort.md)
+- [`cdcfiremort`](https://isleta-chen.github.io/finalproject/reference/cdcfiremort.md)
   : data from CDC on rates of mortality by firearm by state by year
-- [`cdcmurd`](https://github.com/Isleta-Chen/finalproject/reference/cdcmurd.md)
+- [`cdcmurd`](https://isleta-chen.github.io/finalproject/reference/cdcmurd.md)
   : data from CDC on homicide rates by state by year
-- [`gunleg`](https://github.com/Isleta-Chen/finalproject/reference/gunleg.md)
+- [`gunleg`](https://isleta-chen.github.io/finalproject/reference/gunleg.md)
   : data from RAND corporation on historical record of state
   legislatures actions on firearms control
-- [`waterborne`](https://github.com/Isleta-Chen/finalproject/reference/waterborne.md)
+- [`waterborne`](https://isleta-chen.github.io/finalproject/reference/waterborne.md)
   : data from CDC on waterborne and foodborne illness events
 
 # Articles
@@ -100,8 +100,8 @@ results, and limitations.
 ### All vignettes
 
 - [Sleep Duration and Depressive Symptoms Among U.S.
-  Adults](https://github.com/Isleta-Chen/finalproject/articles/nhanes-analysis.md):
+  Adults](https://isleta-chen.github.io/finalproject/articles/nhanes-analysis.md):
 - [Sleep and Mental
-  Health](https://github.com/Isleta-Chen/finalproject/articles/proposal.md):
+  Health](https://isleta-chen.github.io/finalproject/articles/proposal.md):
 - [Sleep Duration and Poor Mental Health Among U.S. High School
-  Students](https://github.com/Isleta-Chen/finalproject/articles/yrbs-analysis.md):
+  Students](https://isleta-chen.github.io/finalproject/articles/yrbs-analysis.md):

@@ -39,9 +39,9 @@ The two datasets were analyzed separately because they cover different age group
 
 ## Project Reports
 
-- [Project Proposal](articles/proposal.html)
-- [NHANES Analysis: Sleep Duration and Depressive Symptoms Among U.S. Adults](articles/nhanes-analysis.html)
-- [YRBS Analysis: Sleep Duration and Poor Mental Health Among U.S. High School Students](articles/yrbs-analysis.html)
+- [Project Proposal](https://isleta-chen.github.io/finalproject/articles/proposal.html)
+- [NHANES Analysis: Sleep Duration and Depressive Symptoms Among U.S. Adults](https://isleta-chen.github.io/finalproject/articles/nhanes-analysis.html)
+- [YRBS Analysis: Sleep Duration and Poor Mental Health Among U.S. High School Students](https://isleta-chen.github.io/finalproject/articles/yrbs-analysis.html)
 
 ## Data Sources
 

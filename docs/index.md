@@ -32,7 +32,7 @@ shorter and longer sleep duration were associated with higher depressive
 symptom scores, even after adjusting for age and sex.
 
 [Read the NHANES
-Analysis](https://github.com/Isleta-Chen/finalproject/articles/nhanes-analysis.md)
+Analysis](https://isleta-chen.github.io/finalproject/articles/nhanes-analysis.md)
 
 ### YRBS 2023: U.S. High School Students
 
@@ -47,7 +47,7 @@ grade, students sleeping less than 8 hours had higher odds of reporting
 poor mental health (OR = 2.12).
 
 [Read the YRBS
-Analysis](https://github.com/Isleta-Chen/finalproject/articles/yrbs-analysis.md)
+Analysis](https://isleta-chen.github.io/finalproject/articles/yrbs-analysis.md)
 
 ## Methods
 
@@ -61,12 +61,12 @@ age groups and use different measures of mental health.
 ## Project Reports
 
 - [Project
-  Proposal](https://github.com/Isleta-Chen/finalproject/articles/proposal.md)
+  Proposal](https://isleta-chen.github.io/finalproject/articles/proposal.html)
 - [NHANES Analysis: Sleep Duration and Depressive Symptoms Among U.S.
-  Adults](https://github.com/Isleta-Chen/finalproject/articles/nhanes-analysis.md)
+  Adults](https://isleta-chen.github.io/finalproject/articles/nhanes-analysis.html)
 - [YRBS Analysis: Sleep Duration and Poor Mental Health Among U.S. High
   School
-  Students](https://github.com/Isleta-Chen/finalproject/articles/yrbs-analysis.md)
+  Students](https://isleta-chen.github.io/finalproject/articles/yrbs-analysis.html)
 
 ## Data Sources
 
