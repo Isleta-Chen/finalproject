@@ -95,7 +95,7 @@
 </h2>
 <section class="level2"><h3 id="who-was-included-in-the-analysis">Who was included in the analysis?<a class="anchor" aria-label="anchor" href="#who-was-included-in-the-analysis"></a>
 </h3>
-<p>The final sample included 5032 adults. Most reported sleeping between 7 and 9 hours on weekdays or workdays. Table 1 shows how the three sleep groups compared before survey weighting. The means and percentages in this table describe the people in the analytic sample, they are not population-weighted estimates.</p>
+<p>The final sample included 5032 adults. Most reported sleeping between 7 and 9 hours on weekdays or workdays. Table 1 shows how the three sleep groups compared before survey weighting. The means and percentages in this table describe the analytic sample and are not population-weighted estimates.</p>
 <div class="cell">
 <div id="tbl-sample" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -142,7 +142,7 @@ Table 1: Characteristics of participants by sleep duration
 <p>After applying NHANES sampling weights, about 24.5% of the analytic population was in the short-sleep group, 65.8% in the 7–9-hour group, and 9.8% in the long-sleep group. Because these estimates use only people with complete information, they should not automatically be treated as estimates for every U.S. adult.</p>
 </section><section class="level2"><h3 id="how-did-depressive-symptoms-differ-by-sleep-duration">How did depressive symptoms differ by sleep duration?<a class="anchor" aria-label="anchor" href="#how-did-depressive-symptoms-differ-by-sleep-duration"></a>
 </h3>
-<p>I compared the survey-weighted average PHQ-9 score in each sleep group. PHQ-9 is a measure of depressive symptoms rather than a clinical diagnosis, higher values mean more symptoms were reported. Figure 1 shows the pattern.</p>
+<p>I compared the survey-weighted average PHQ-9 score in each sleep group. PHQ-9 measures depressive symptoms rather than providing a clinical diagnosis. Higher scores indicate more reported symptoms.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-phq9" class="quarto-float quarto-figure quarto-figure-center">
@@ -150,19 +150,19 @@ Table 1: Characteristics of participants by sleep duration
 <img src="nhanes-analysis_files/figure-html/fig-phq9-1.png" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phq9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 1: Survey-weighted mean PHQ-9 scores by sleep duration, NHANES 2017-2018
+Figure 1: Survey-weighted mean PHQ-9 score by sleep duration among adults in NHANES 2017–2018. Error bars show 95% confidence intervals.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>The 7–9-hour group had the lowest average score (2.87). Adults sleeping fewer than 7 hours averaged 3.57, and those sleeping more than 9 hours averaged 3.9. I had mainly expected to see a difference for shorter sleep, so it is interesting to see that the long-sleep group had the highest mean. This is a descriptive pattern, so it does not tell us why the differences occur.</p>
+<p>The 7–9-hour group had the lowest average PHQ-9 score (2.87), compared with 3.57 among adults sleeping fewer than 7 hours and 3.90 among those sleeping more than 9 hours. Both shorter and longer sleep duration were associated with higher average depressive symptom scores than the reference group.</p>
 </section><section class="level2"><h3 id="did-the-differences-remain-after-adjusting-for-age-and-sex">Did the differences remain after adjusting for age and sex?<a class="anchor" aria-label="anchor" href="#did-the-differences-remain-after-adjusting-for-age-and-sex"></a>
 </h3>
 <p>Age and sex might be related to both sleep and mental health. To see whether the differences remained after accounting for age and sex, I fitted two survey-weighted regression models, first without adjustment and then with age and sex included. The coefficients below represent differences in average PHQ-9 points, compared with adults sleeping 7–9 hours.</p>
 <div class="cell">
 <div id="tbl-regression" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-regression-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 2: Survey-weighted regression results for sleep duration and PHQ-9 scores
+Table 2: Survey-weighted regression estimates for sleep duration and PHQ-9 scores, with 95% confidence intervals
 </figcaption><div aria-describedby="tbl-regression-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table do-not-create-environment cell caption-top">
@@ -223,9 +223,22 @@ Table 2: Survey-weighted regression results for sleep duration and PHQ-9 scores
 </div>
 </div>
 <p>In the adjusted model, the short-sleep group averaged 0.79 PHQ-9 points higher than the 7–9-hour group (95% CI: 0.42 to 1.17). The long-sleep group averaged 0.99 points higher (95% CI: 0.65 to 1.34). The estimated differences changed only a little after adjusting for age and sex. This suggests that those two factors alone do not account for the pattern in these data.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-nhanes-regression" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-nhanes-regression-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nhanes-analysis_files/figure-html/fig-nhanes-regression-1.png" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nhanes-regression-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 2: Survey-weighted regression estimates with 95% confidence intervals
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Figure 2 compares the unadjusted and adjusted regression estimates. The 95% confidence intervals excluded zero for both sleep groups in both models.</p>
 </section></section><section class="section level2"><h2 id="discussion">Discussion<a class="anchor" aria-label="anchor" href="#discussion"></a>
 </h2>
-<p>The main finding was that adults at both ends of the sleep-duration range reported more depressive symptoms than adults who slept 7–9 hours. Since I had originally focused on too little sleep, the long-sleep result makes me think that looking only at short sleep would miss part of the story.</p>
+<p>The main finding was that both short and long sleep duration were associated with higher depressive symptom scores compared with 7–9 hours of sleep. This suggests that the association was not limited to short sleep duration.</p>
 <p>However, the differences were relatively small, around one point or less on the PHQ-9 scale. Although the results were statistically significant, they may not represent large differences in depressive symptoms. Also, other factors, such as health conditions or lifestyle, may influence both sleep duration and mental health.</p>
 </section><section class="section level2"><h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
 </h2>

@@ -103,7 +103,7 @@ descriptive_table <- nhanes |>
 
 weighted_phq9 <- svyby(
   ~phq9_score, ~sleep_group,
-  nhanes_design, svymean, vartype = "se"
+  nhanes_design, svymean, vartype = "ci"
 )
 
 weighted_sleep <- svymean(
@@ -126,7 +126,7 @@ model2 <- svyglm(
 
 ## Who was included in the analysis?
 
-The final sample included 5032 adults. Most reported sleeping between 7 and 9 hours on weekdays or workdays. Table 1 shows how the three sleep groups compared before survey weighting. The means and percentages in this table describe the people in the analytic sample, they are not population-weighted estimates.
+The final sample included 5032 adults. Most reported sleeping between 7 and 9 hours on weekdays or workdays. Table 1 shows how the three sleep groups compared before survey weighting. The means and percentages in this table describe the analytic sample and are not population-weighted estimates.
 
 ```{r}
 #| label: tbl-sample
@@ -146,30 +146,34 @@ After applying NHANES sampling weights, about 24.5% of the analytic population w
 
 ## How did depressive symptoms differ by sleep duration?
 
-I compared the survey-weighted average PHQ-9 score in each sleep group. PHQ-9 is a measure of depressive symptoms rather than a clinical diagnosis, higher values mean more symptoms were reported. Figure 1 shows the pattern.
+I compared the survey-weighted average PHQ-9 score in each sleep group. PHQ-9 measures depressive symptoms rather than providing a clinical diagnosis. Higher scores indicate more reported symptoms.
 
 ```{r}
 #| label: fig-phq9
-#| fig-cap: "Survey-weighted mean PHQ-9 scores by sleep duration, NHANES 2017-2018"
+#| fig-cap: "Survey-weighted mean PHQ-9 score by sleep duration among adults in NHANES 2017–2018. Error bars show 95% confidence intervals."
 
-ggplot(
-  as.data.frame(weighted_phq9),
-  aes(x = sleep_group, y = phq9_score)
-) +
-  geom_col() +
+plot_data <- as.data.frame(weighted_phq9)
+
+ggplot(plot_data, aes(x = sleep_group, y = phq9_score)) +
+  geom_col(width = 0.62) +
+  geom_errorbar(
+    aes(ymin = ci_l, ymax = ci_u),
+    width = 0.15
+  ) +
   geom_text(
-    aes(label = round(phq9_score, 2)),
-    vjust = -0.5
+    aes(label = sprintf("%.2f", phq9_score)),
+    vjust = -0.7
   ) +
   labs(
     x = "Sleep duration",
-    y = "Weighted mean PHQ-9 score"
+    y = "Survey-weighted mean PHQ-9 score"
   ) +
   theme_minimal()
-
 ```
 
-The 7–9-hour group had the lowest average score (2.87). Adults sleeping fewer than 7 hours averaged 3.57, and those sleeping more than 9 hours averaged 3.9. I had mainly expected to see a difference for shorter sleep, so it is interesting to see that the long-sleep group had the highest mean. This is a descriptive pattern, so it does not tell us why the differences occur.
+
+The 7–9-hour group had the lowest average PHQ-9 score (2.87), compared with 3.57 among adults sleeping fewer than 7 hours and 3.90 among those sleeping more than 9 hours. Both shorter and longer sleep duration were associated with higher average depressive symptom scores than the reference group.
+
 
 ## Did the differences remain after adjusting for age and sex?
 
@@ -177,7 +181,7 @@ Age and sex might be related to both sleep and mental health. To see whether the
 
 ```{r}
 #| label: tbl-regression
-#| tbl-cap: "Survey-weighted regression results for sleep duration and PHQ-9 scores"
+#| tbl-cap: "Survey-weighted regression estimates for sleep duration and PHQ-9 scores, with 95% confidence intervals"
 
 regression_table <- bind_rows(
   broom::tidy(model1, conf.int = TRUE) |>
@@ -197,12 +201,41 @@ regression_table <- bind_rows(
 
 knitr::kable(regression_table, digits = 3)
 ```
-
 In the adjusted model, the short-sleep group averaged 0.79 PHQ-9 points higher than the 7–9-hour group (95% CI: 0.42 to 1.17). The long-sleep group averaged 0.99 points higher (95% CI: 0.65 to 1.34). The estimated differences changed only a little after adjusting for age and sex. This suggests that those two factors alone do not account for the pattern in these data.
+
+```{r}
+#| label: fig-nhanes-regression
+#| fig-cap: "Survey-weighted regression estimates with 95% confidence intervals"
+
+plot_data <- bind_rows(
+  broom::tidy(model1, conf.int = TRUE) |>
+    mutate(model = "Unadjusted"),
+  broom::tidy(model2, conf.int = TRUE) |>
+    mutate(model = "Adjusted")
+) |>
+  filter(startsWith(term, "sleep_group")) |>
+  mutate(
+    sleep_group = sub("^sleep_group", "", term)
+  )
+
+ggplot(plot_data, aes(x = estimate, y = sleep_group, color = model)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "gray50") +
+  geom_pointrange(
+    aes(xmin = conf.low, xmax = conf.high),
+    position = position_dodge(width = 0.5)
+  ) +
+  labs(
+    x = "Difference in PHQ-9 score (95% CI)",
+    y = "Sleep duration",
+    color = "Model"
+  ) +
+  theme_minimal()
+```
+Figure 2 compares the unadjusted and adjusted regression estimates. The 95% confidence intervals excluded zero for both sleep groups in both models.
 
 # Discussion
 
-The main finding was that adults at both ends of the sleep-duration range reported more depressive symptoms than adults who slept 7–9 hours. Since I had originally focused on too little sleep, the long-sleep result makes me think that looking only at short sleep would miss part of the story.
+The main finding was that both short and long sleep duration were associated with higher depressive symptom scores compared with 7–9 hours of sleep. This suggests that the association was not limited to short sleep duration.
 
 However, the differences were relatively small, around one point or less on the PHQ-9 scale. Although the results were statistically significant, they may not represent large differences in depressive symptoms. Also, other factors, such as health conditions or lifestyle, may influence both sleep duration and mental health.
 

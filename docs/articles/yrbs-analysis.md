@@ -51,7 +51,8 @@ health, sex, grade, and the survey-design variables.
 I first compared the survey-weighted percentage of students reporting
 poor mental health across the two sleep groups. I then used
 survey-weighted logistic regression, adjusting for sex and grade. The
-group sleeping 8 hours or more was the reference category.
+reference groups were students sleeping 8 hours or more, female
+students, and students in 9th grade.
 
 ## Results
 
@@ -79,16 +80,13 @@ past 30 days. Figure 1 shows the percentage for each sleep group.
 ![](yrbs-analysis_files/figure-html/fig-yrbs-1.png)
 
 Figure 1: Survey-weighted percentage reporting poor mental health by
-sleep duration, YRBS 2023
+sleep duration, with 95% confidence intervals.
 
-Among students who slept less than 8 hours, 32% reported poor mental
-health most of the time or always during the past 30 days. The
-percentage was lower among students who slept at least 8 hours (18.1%).
-
-The difference between the two groups was about 13.9 percentage points.
-This suggests that students getting less sleep were more likely to
-report poor mental health, although this comparison does not explain why
-the difference exists.
+Among students who slept less than 8 hours, 32.0% reported poor mental
+health most of the time or always during the past 30 days (95% CI:
+29.6%–34.4%). The percentage was lower among students sleeping at least
+8 hours (18.1%, 95% CI: 16.1%–20.1%). The difference was about 13.9
+percentage points.
 
 ### Did the difference remain after adjusting for sex and grade?
 
@@ -107,9 +105,16 @@ After adjusting for sex and grade, students who slept less than 8 hours
 had higher odds of reporting poor mental health than those who slept at
 least 8 hours (OR = 2.12, 95% CI: 1.78–2.52).
 
-The association was statistically significant (p \< 0.001). This
-suggests that the difference between the sleep groups was not explained
-by sex and grade alone.
+![](yrbs-analysis_files/figure-html/fig-yrbs-regression-1.png)
+
+Figure 2: Adjusted odds ratios for poor mental health, with 95%
+confidence intervals
+
+Figure 2 shows the adjusted odds ratios for sleep duration, sex, and
+grade. Male students had lower odds of reporting poor mental health than
+female students. The confidence intervals for the grade comparisons
+included 1, suggesting that there was no clear evidence of differences
+by grade in this model.
 
 ## Discussion
 

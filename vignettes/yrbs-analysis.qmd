@@ -32,7 +32,7 @@ The original dataset included 20103 students. Of these, 14588 had the informatio
 - **Poor mental health:** I used `Q84`, which asks how often students' mental health was not good during the past 30 days. Students who answered "most of the time" or "always" were classified as reporting poor mental health. Other valid responses were classified as not meeting this definition.
 - **Other variables:** I considered sex and grade in the regression analysis.
 
-I first compared the survey-weighted percentage of students reporting poor mental health across the two sleep groups. I then used survey-weighted logistic regression, adjusting for sex and grade. The group sleeping 8 hours or more was the reference category. 
+I first compared the survey-weighted percentage of students reporting poor mental health across the two sleep groups. I then used survey-weighted logistic regression, adjusting for sex and grade. The reference groups were students sleeping 8 hours or more, female students, and students in 9th grade.
 
 ```{r}
 #| include: false
@@ -140,16 +140,20 @@ I compared the survey-weighted percentage of students who reported that their me
 
 ```{r}
 #| label: fig-yrbs
-#| fig-cap: "Survey-weighted percentage reporting poor mental health by sleep duration, YRBS 2023"
+#| fig-cap: "Survey-weighted percentage reporting poor mental health by sleep duration, with 95% confidence intervals."
 
 ggplot(
   as.data.frame(mental_health_by_sleep),
   aes(x = sleep_group, y = poor_mental_health * 100)
 ) +
-  geom_col() +
+  geom_col(width = 0.6) +
+  geom_errorbar(
+    aes(ymin = ci_l * 100, ymax = ci_u * 100),
+    width = 0.15
+  ) +
   geom_text(
     aes(label = paste0(round(poor_mental_health * 100, 1), "%")),
-    vjust = -0.5
+    vjust = -0.8
   ) +
   labs(
     x = "Sleep duration",
@@ -157,9 +161,7 @@ ggplot(
   ) +
   theme_minimal()
 ```
-Among students who slept less than 8 hours, 32% reported poor mental health most of the time or always during the past 30 days. The percentage was lower among students who slept at least 8 hours (18.1%).
-
-The difference between the two groups was about 13.9 percentage points. This suggests that students getting less sleep were more likely to report poor mental health, although this comparison does not explain why the difference exists.
+Among students who slept less than 8 hours, 32.0% reported poor mental health most of the time or always during the past 30 days (95% CI: 29.6%–34.4%). The percentage was lower among students sleeping at least 8 hours (18.1%, 95% CI: 16.1%–20.1%). The difference was about 13.9 percentage points.
 
 ## Did the difference remain after adjusting for sex and grade?
 
@@ -181,9 +183,40 @@ regression_table <- broom::tidy(model2, conf.int = TRUE) |>
 
 knitr::kable(regression_table)
 ```
+
 After adjusting for sex and grade, students who slept less than 8 hours had higher odds of reporting poor mental health than those who slept at least 8 hours (OR = 2.12, 95% CI: 1.78–2.52).
 
-The association was statistically significant (p < 0.001). This suggests that the difference between the sleep groups was not explained by sex and grade alone.
+```{r}
+#| label: fig-yrbs-regression
+#| fig-cap: "Adjusted odds ratios for poor mental health, with 95% confidence intervals"
+
+plot_data <- broom::tidy(model2, conf.int = TRUE) |>
+  filter(term != "(Intercept)") |>
+  mutate(
+    variable = recode(
+      term,
+      "sleep_group<8 hours" = "<8 vs. 8+ hours",
+      "sexMale" = "Male vs. Female",
+      "grade2" = "Grade 10 vs. 9",
+      "grade3" = "Grade 11 vs. 9",
+      "grade4" = "Grade 12 vs. 9"
+    ),
+    OR = exp(estimate),
+    lower = exp(conf.low),
+    upper = exp(conf.high)
+  )
+
+ggplot(plot_data, aes(x = OR, y = reorder(variable, OR))) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "gray50") +
+  geom_pointrange(aes(xmin = lower, xmax = upper)) +
+  scale_x_log10() +
+  labs(
+    x = "Adjusted odds ratio (95% CI)",
+    y = "Model variable"
+  ) +
+  theme_minimal()
+```
+Figure 2 shows the adjusted odds ratios for sleep duration, sex, and grade. Male students had lower odds of reporting poor mental health than female students. The confidence intervals for the grade comparisons included 1, suggesting that there was no clear evidence of differences by grade in this model.
 
 
 # Discussion

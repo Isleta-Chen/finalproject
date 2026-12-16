@@ -90,7 +90,7 @@
 <li>
 <strong>Other variables:</strong> I considered sex and grade in the regression analysis.</li>
 </ul>
-<p>I first compared the survey-weighted percentage of students reporting poor mental health across the two sleep groups. I then used survey-weighted logistic regression, adjusting for sex and grade. The group sleeping 8 hours or more was the reference category.</p>
+<p>I first compared the survey-weighted percentage of students reporting poor mental health across the two sleep groups. I then used survey-weighted logistic regression, adjusting for sex and grade. The reference groups were students sleeping 8 hours or more, female students, and students in 9th grade.</p>
 </section></section><section class="section level2"><h2 id="results">Results<a class="anchor" aria-label="anchor" href="#results"></a>
 </h2>
 <section class="level2"><h3 id="who-was-included-in-the-analysis">Who was included in the analysis?<a class="anchor" aria-label="anchor" href="#who-was-included-in-the-analysis"></a>
@@ -139,13 +139,12 @@ Table 1: Characteristics of participants by sleep duration
 <img src="yrbs-analysis_files/figure-html/fig-yrbs-1.png" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-yrbs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 1: Survey-weighted percentage reporting poor mental health by sleep duration, YRBS 2023
+Figure 1: Survey-weighted percentage reporting poor mental health by sleep duration, with 95% confidence intervals.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>Among students who slept less than 8 hours, 32% reported poor mental health most of the time or always during the past 30 days. The percentage was lower among students who slept at least 8 hours (18.1%).</p>
-<p>The difference between the two groups was about 13.9 percentage points. This suggests that students getting less sleep were more likely to report poor mental health, although this comparison does not explain why the difference exists.</p>
+<p>Among students who slept less than 8 hours, 32.0% reported poor mental health most of the time or always during the past 30 days (95% CI: 29.6%–34.4%). The percentage was lower among students sleeping at least 8 hours (18.1%, 95% CI: 16.1%–20.1%). The difference was about 13.9 percentage points.</p>
 </section><section class="level2"><h3 id="did-the-difference-remain-after-adjusting-for-sex-and-grade">Did the difference remain after adjusting for sex and grade?<a class="anchor" aria-label="anchor" href="#did-the-difference-remain-after-adjusting-for-sex-and-grade"></a>
 </h3>
 <p>Sex and grade may also be related to sleep and mental health. To account for these factors, I used survey-weighted logistic regression. Students who slept at least 8 hours were used as the reference group.</p>
@@ -177,7 +176,19 @@ Table 2: Association between short sleep and poor mental health, adjusted for s
 </div>
 </div>
 <p>After adjusting for sex and grade, students who slept less than 8 hours had higher odds of reporting poor mental health than those who slept at least 8 hours (OR = 2.12, 95% CI: 1.78–2.52).</p>
-<p>The association was statistically significant (p &lt; 0.001). This suggests that the difference between the sleep groups was not explained by sex and grade alone.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-yrbs-regression" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-yrbs-regression-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="yrbs-analysis_files/figure-html/fig-yrbs-regression-1.png" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-yrbs-regression-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 2: Adjusted odds ratios for poor mental health, with 95% confidence intervals
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Figure 2 shows the adjusted odds ratios for sleep duration, sex, and grade. Male students had lower odds of reporting poor mental health than female students. The confidence intervals for the grade comparisons included 1, suggesting that there was no clear evidence of differences by grade in this model.</p>
 </section></section><section class="section level2"><h2 id="discussion">Discussion<a class="anchor" aria-label="anchor" href="#discussion"></a>
 </h2>
 <p>The main finding was that students who slept less than 8 hours on school nights were more likely to report poor mental health than those who slept at least 8 hours.</p>
