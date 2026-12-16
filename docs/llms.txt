@@ -1,57 +1,85 @@
 # Sleep and Mental Health
 
-This is my final project for BST260. I am interested in exploring the
-relationship between sleep duration and mental health among adults and
-high school students in the United States.
+This is my final project for BST260. I explored the relationship between
+sleep duration and mental health among adults and high school students
+in the United States using two publicly available datasets from the CDC.
 
 ## Project Objectives
 
-The main goal of this project is to understand whether people who get
-less sleep also tend to report worse mental health.
+The main goal of this project was to examine whether sleep duration was
+associated with mental health outcomes in different age groups.
 
-I plan to explore three questions:
+I focused on two questions:
 
-1.  Is shorter sleep duration associated with more severe depressive
-    symptoms among U.S. adults?
-2.  Are high school students who report insufficient sleep more likely
-    to report poor mental health?
-3.  Do these relationships differ by demographic characteristics such as
-    age, sex, or grade level?
+1.  How is sleep duration associated with depressive symptoms among U.S.
+    adults?
+2.  Are high school students who sleep less than 8 hours more likely to
+    report poor mental health?
 
-## Datasets
+I also considered age and sex in the adult analysis, and sex and grade
+in the high school student analysis.
 
-I plan to use two publicly available datasets from the CDC:
+## Datasets and Analyses
 
-- **NHANES 2017–2018:** I will use this dataset to study sleep duration
-  and depressive symptoms among U.S. adults.
-- **YRBS 2023:** I will use this dataset to explore sleep duration and
-  self-reported mental health among U.S. high school students.
+### NHANES 2017–2018: U.S. Adults
 
-These datasets cover different age groups and use different mental
-health measures, so I plan to analyze them separately.
+I used the National Health and Nutrition Examination Survey (NHANES) to
+examine sleep duration and depressive symptoms among 5,032 adults.
+Depressive symptoms were measured using the PHQ-9 questionnaire.
 
-## Analysis Plan
+Adults who slept 7–9 hours had the lowest average PHQ-9 score. Both
+shorter and longer sleep duration were associated with higher depressive
+symptom scores, even after adjusting for age and sex.
 
-I plan to use R to clean and explore the data. I will start with
-descriptive statistics and visualizations, then compare mental health
-outcomes across different sleep duration groups. I also plan to use
-regression models to examine these relationships while considering
-demographic factors and the survey sampling designs.
+[Read the NHANES
+Analysis](https://github.com/Isleta-Chen/finalproject/articles/nhanes-analysis.md)
 
-## Project Outcomes
+### YRBS 2023: U.S. High School Students
 
-So far, I have identified the two datasets, developed my research
-questions, and completed my initial project proposal. I have also
-documented how the datasets can be obtained and how their study designs
-relate to my planned analyses.
+I used the National Youth Risk Behavior Survey (YRBS) to examine sleep
+duration and self-reported mental health among 14,588 high school
+students.
 
-The next step is to conduct the analyses and prepare two separate
-vignettes that present the results, visualizations, and limitations.
+Among students sleeping less than 8 hours on school nights, 32.0%
+reported poor mental health most of the time or always, compared with
+18.1% of students sleeping at least 8 hours. After adjusting for sex and
+grade, students sleeping less than 8 hours had higher odds of reporting
+poor mental health (OR = 2.12).
 
-## Project Proposal
+[Read the YRBS
+Analysis](https://github.com/Isleta-Chen/finalproject/articles/yrbs-analysis.md)
 
-The full proposal is available here: [Sleep and Mental Health
-Proposal](https://github.com/Isleta-Chen/finalproject/articles/proposal.md).
+## Methods
+
+I used R to clean and analyze both datasets. Each analysis includes
+descriptive statistics, data visualizations, and survey-weighted
+regression models that account for the sampling design.
+
+The two datasets were analyzed separately because they cover different
+age groups and use different measures of mental health.
+
+## Project Reports
+
+- [Project
+  Proposal](https://github.com/Isleta-Chen/finalproject/articles/proposal.md)
+- [NHANES Analysis: Sleep Duration and Depressive Symptoms Among U.S.
+  Adults](https://github.com/Isleta-Chen/finalproject/articles/nhanes-analysis.md)
+- [YRBS Analysis: Sleep Duration and Poor Mental Health Among U.S. High
+  School
+  Students](https://github.com/Isleta-Chen/finalproject/articles/yrbs-analysis.md)
+
+## Data Sources
+
+Both datasets are publicly available from the CDC:
+
+- [NHANES
+  2017–2018](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017)
+- [National YRBS
+  2023](https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html)
+
+The data files and analysis code are included in this GitHub repository.
+Each report also describes the study sample, statistical methods,
+results, and limitations.
 
 # Package index
 
@@ -75,3 +103,5 @@ Proposal](https://github.com/Isleta-Chen/finalproject/articles/proposal.md).
   Adults](https://github.com/Isleta-Chen/finalproject/articles/nhanes-analysis.md):
 - [Sleep and Mental
   Health](https://github.com/Isleta-Chen/finalproject/articles/proposal.md):
+- [Sleep Duration and Poor Mental Health Among U.S. High School
+  Students](https://github.com/Isleta-Chen/finalproject/articles/yrbs-analysis.md):

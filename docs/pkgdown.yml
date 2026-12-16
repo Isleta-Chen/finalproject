@@ -4,7 +4,8 @@ pkgdown_sha: ~
 articles:
   nhanes-analysis: nhanes-analysis.html
   proposal: proposal.html
-last_built: 2026-12-14T20:18Z
+  yrbs-analysis: yrbs-analysis.html
+last_built: 2026-12-16T03:28Z
 urls:
   reference: https://github.com/Isleta-Chen/finalproject/reference
   article: https://github.com/Isleta-Chen/finalproject/articles

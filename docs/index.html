@@ -37,6 +37,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/nhanes-analysis.html">Sleep Duration and Depressive Symptoms Among U.S. Adults</a></li>
     <li><a class="dropdown-item" href="articles/proposal.html">Sleep and Mental Health</a></li>
+    <li><a class="dropdown-item" href="articles/yrbs-analysis.html">Sleep Duration and Poor Mental Health Among U.S. High School Students</a></li>
   </ul>
 </li>
       </ul>
@@ -55,45 +56,60 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="sleep-and-mental-health">Sleep and Mental Health<a class="anchor" aria-label="anchor" href="#sleep-and-mental-health"></a>
 </h1></div>
-<p>This is my final project for BST260. I am interested in exploring the relationship between sleep duration and mental health among adults and high school students in the United States.</p>
+<p>This is my final project for BST260. I explored the relationship between sleep duration and mental health among adults and high school students in the United States using two publicly available datasets from the CDC.</p>
 <div class="section level2">
 <h2 id="project-objectives">Project Objectives<a class="anchor" aria-label="anchor" href="#project-objectives"></a>
 </h2>
-<p>The main goal of this project is to understand whether people who get less sleep also tend to report worse mental health.</p>
-<p>I plan to explore three questions:</p>
+<p>The main goal of this project was to examine whether sleep duration was associated with mental health outcomes in different age groups.</p>
+<p>I focused on two questions:</p>
 <ol style="list-style-type: decimal">
-<li>Is shorter sleep duration associated with more severe depressive symptoms among U.S. adults?</li>
-<li>Are high school students who report insufficient sleep more likely to report poor mental health?</li>
-<li>Do these relationships differ by demographic characteristics such as age, sex, or grade level?</li>
+<li>How is sleep duration associated with depressive symptoms among U.S. adults?</li>
+<li>Are high school students who sleep less than 8 hours more likely to report poor mental health?</li>
 </ol>
+<p>I also considered age and sex in the adult analysis, and sex and grade in the high school student analysis.</p>
 </div>
 <div class="section level2">
-<h2 id="datasets">Datasets<a class="anchor" aria-label="anchor" href="#datasets"></a>
+<h2 id="datasets-and-analyses">Datasets and Analyses<a class="anchor" aria-label="anchor" href="#datasets-and-analyses"></a>
 </h2>
-<p>I plan to use two publicly available datasets from the CDC:</p>
+<div class="section level3">
+<h3 id="nhanes-20172018-us-adults">NHANES 2017–2018: U.S. Adults<a class="anchor" aria-label="anchor" href="#nhanes-20172018-us-adults"></a>
+</h3>
+<p>I used the National Health and Nutrition Examination Survey (NHANES) to examine sleep duration and depressive symptoms among 5,032 adults. Depressive symptoms were measured using the PHQ-9 questionnaire.</p>
+<p>Adults who slept 7–9 hours had the lowest average PHQ-9 score. Both shorter and longer sleep duration were associated with higher depressive symptom scores, even after adjusting for age and sex.</p>
+<p><a href="articles/nhanes-analysis.html">Read the NHANES Analysis</a></p>
+</div>
+<div class="section level3">
+<h3 id="yrbs-2023-us-high-school-students">YRBS 2023: U.S. High School Students<a class="anchor" aria-label="anchor" href="#yrbs-2023-us-high-school-students"></a>
+</h3>
+<p>I used the National Youth Risk Behavior Survey (YRBS) to examine sleep duration and self-reported mental health among 14,588 high school students.</p>
+<p>Among students sleeping less than 8 hours on school nights, 32.0% reported poor mental health most of the time or always, compared with 18.1% of students sleeping at least 8 hours. After adjusting for sex and grade, students sleeping less than 8 hours had higher odds of reporting poor mental health (OR = 2.12).</p>
+<p><a href="articles/yrbs-analysis.html">Read the YRBS Analysis</a></p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="methods">Methods<a class="anchor" aria-label="anchor" href="#methods"></a>
+</h2>
+<p>I used R to clean and analyze both datasets. Each analysis includes descriptive statistics, data visualizations, and survey-weighted regression models that account for the sampling design.</p>
+<p>The two datasets were analyzed separately because they cover different age groups and use different measures of mental health.</p>
+</div>
+<div class="section level2">
+<h2 id="project-reports">Project Reports<a class="anchor" aria-label="anchor" href="#project-reports"></a>
+</h2>
 <ul>
-<li>
-<strong>NHANES 2017–2018:</strong> I will use this dataset to study sleep duration and depressive symptoms among U.S. adults.</li>
-<li>
-<strong>YRBS 2023:</strong> I will use this dataset to explore sleep duration and self-reported mental health among U.S. high school students.</li>
+<li><a href="articles/proposal.html">Project Proposal</a></li>
+<li><a href="articles/nhanes-analysis.html">NHANES Analysis: Sleep Duration and Depressive Symptoms Among U.S. Adults</a></li>
+<li><a href="articles/yrbs-analysis.html">YRBS Analysis: Sleep Duration and Poor Mental Health Among U.S. High School Students</a></li>
 </ul>
-<p>These datasets cover different age groups and use different mental health measures, so I plan to analyze them separately.</p>
 </div>
 <div class="section level2">
-<h2 id="analysis-plan">Analysis Plan<a class="anchor" aria-label="anchor" href="#analysis-plan"></a>
+<h2 id="data-sources">Data Sources<a class="anchor" aria-label="anchor" href="#data-sources"></a>
 </h2>
-<p>I plan to use R to clean and explore the data. I will start with descriptive statistics and visualizations, then compare mental health outcomes across different sleep duration groups. I also plan to use regression models to examine these relationships while considering demographic factors and the survey sampling designs.</p>
-</div>
-<div class="section level2">
-<h2 id="project-outcomes">Project Outcomes<a class="anchor" aria-label="anchor" href="#project-outcomes"></a>
-</h2>
-<p>So far, I have identified the two datasets, developed my research questions, and completed my initial project proposal. I have also documented how the datasets can be obtained and how their study designs relate to my planned analyses.</p>
-<p>The next step is to conduct the analyses and prepare two separate vignettes that present the results, visualizations, and limitations.</p>
-</div>
-<div class="section level2">
-<h2 id="project-proposal">Project Proposal<a class="anchor" aria-label="anchor" href="#project-proposal"></a>
-</h2>
-<p>The full proposal is available here: <a href="articles/proposal.html">Sleep and Mental Health Proposal</a>.</p>
+<p>Both datasets are publicly available from the CDC:</p>
+<ul>
+<li><a href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017" class="external-link">NHANES 2017–2018</a></li>
+<li><a href="https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html" class="external-link">National YRBS 2023</a></li>
+</ul>
+<p>The data files and analysis code are included in this GitHub repository. Each report also describes the study sample, statistical methods, results, and limitations.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
