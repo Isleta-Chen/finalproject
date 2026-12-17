@@ -65,6 +65,5 @@ I learned that NHANES provides SAS transport files that can be imported directly
 
 **Prompt:** How to use survey weights, strata, and PSU variables in regression models for NHANES and YRBS?
 
-I also learned how survey design affects regression analysis. 
-
+I learned that NHANES and YRBS use complex survey designs, so I need to account for survey weights, strata, and PSUs when fitting regression models. I learned how to use svydesign() and svyglm() in R instead of regular regression functions. This also helped me understand how to interpret regression estimates and 95% confidence intervals for the two datasets.
 
