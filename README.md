@@ -62,3 +62,9 @@ The data files and analysis code are included in this GitHub repository. Each re
 **Prompt:** Why can I read NHANES data directly using `read_xpt()`, but can't read the YRBS data? How to import and clean the YRBS file?
 
 I learned that NHANES provides SAS transport files that can be imported directly into R, while the YRBS data are stored in a fixed-width text format that requires variable positions from the SAS input program. This helped me understand why the two datasets needed different data preparation steps.
+
+**Prompt:** How to use survey weights, strata, and PSU variables in regression models for NHANES and YRBS?
+
+I also learned how survey design affects regression analysis. 
+
+

@@ -95,3 +95,8 @@ directly into R, while the YRBS data are stored in a fixed-width text
 format that requires variable positions from the SAS input program. This
 helped me understand why the two datasets needed different data
 preparation steps.
+
+**Prompt:** How to use survey weights, strata, and PSU variables in
+regression models for NHANES and YRBS?
+
+I also learned how survey design affects regression analysis.
